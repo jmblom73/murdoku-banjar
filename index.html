@@ -37,6 +37,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero p{color:#d8d2c4}.hero .sec2{color:#d9b030!important}
 .hero .cta .btn.pri{background:#d9b030;color:#120a06}
 .apptag{background:#5a0c18;color:#f2e8d0;font-size:clamp(12px,1.6vw,16px)}
+.hero svg.moon{position:absolute;right:max(2vw,8px);top:clamp(-40px,-2vw,0px);width:clamp(150px,26vw,340px);height:auto;pointer-events:none}@media(max-width:900px){.hero svg.moon{right:-30px;top:-44px;width:clamp(150px,30vw,240px)}}@media(max-width:600px){.hero svg.moon{opacity:.75}}
 .kuy{animation:fly 9s ease-in-out infinite}@keyframes fly{0%,100%{transform:translate(760px,150px)}30%{transform:translate(640px,110px) rotate(-6deg)}60%{transform:translate(520px,170px) rotate(4deg)}80%{transform:translate(690px,200px)}}
 .fog{animation:fog 16s ease-in-out infinite alternate}@keyframes fog{to{transform:translateX(-90px)}}
 .win rect{animation:flame 3.2s steps(6) infinite}.win rect:nth-child(2){animation-delay:-1.3s}@keyframes flame{0%,100%{opacity:.9}30%{opacity:.55}55%{opacity:.85}70%{opacity:.3}}
@@ -125,7 +126,7 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:30px 16px 40px}
  <header class="hero wall">
   <svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
    <rect width="1200" height="520" fill="#070a09"/><ellipse cx="600" cy="420" rx="760" ry="300" fill="#1c2c25" opacity=".75"/><ellipse cx="900" cy="300" rx="420" ry="220" fill="#3a0c14" opacity=".35"/>
-   <circle cx="960" cy="120" r="170" fill="#7a0c18" opacity=".18"/><circle cx="960" cy="120" r="96" fill="#7a0c18" opacity=".22"/><circle cx="960" cy="120" r="56" fill="#c8402a"/><circle cx="944" cy="108" r="10" fill="#a8301e"/><circle cx="976" cy="138" r="7" fill="#a8301e"/><circle cx="968" cy="98" r="4" fill="#a8301e"/>
+   
    <g fill="#e8e2d4" opacity=".55"><circle cx="620" cy="50" r="1.4"/><circle cx="740" cy="130" r="1.1"/><circle cx="860" cy="30" r="1.3"/><circle cx="1140" cy="230" r="1.1"/><circle cx="540" cy="140" r="1"/><circle cx="1160" cy="60" r="1.4"/><circle cx="700" cy="220" r="1"/></g>
    <g class="kuy" transform="translate(760 150)"><circle r="40" fill="#ff3a2a" opacity=".1"/><path d="M-14 -6 q0 -20 14 -20 q14 0 14 20 l4 18 q-18 -6 -36 0z" fill="#050505"/><ellipse cx="0" cy="-4" rx="10" ry="12" fill="#c8b8a0"/><circle cx="-4" cy="-5" r="2" fill="#ff2a2a"/><circle cx="4" cy="-5" r="2" fill="#ff2a2a"/><path d="M-4 3 q4 3 8 0" stroke="#3a0408" stroke-width="2" fill="none"/><g fill="none" stroke-linecap="round"><path d="M-4 8 q-8 14 0 26 q6 10 -4 22" stroke="#b8243a" stroke-width="4"/><path d="M2 9 q8 12 2 24 q-4 10 6 20" stroke="#8a1a2a" stroke-width="4"/><path d="M6 8 q12 8 10 20" stroke="#ff5a3a" stroke-width="2.5" opacity=".8"/></g></g>
    <path d="M0 410 Q300 396 600 404 T1200 398 V520 H0Z" fill="#0e1a16"/>
@@ -149,6 +150,7 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:30px 16px 40px}
    <g transform="translate(860 410)"><path d="M0 0 Q60 14 140 0 Q130 10 70 12 Q10 10 0 0Z" fill="#050806"/><path d="M60 0 v-40" stroke="#050806" stroke-width="3"/><g transform="translate(60 -48)"><rect x="-6" y="-2" width="12" height="16" fill="#050806"/><rect x="-4" y="0" width="8" height="10" fill="#f2a12a"/><circle r="30" cy="4" fill="#f2a12a" opacity=".08"/></g></g>
    <g class="fog"><ellipse cx="200" cy="420" rx="320" ry="26" fill="#c8d0c8" opacity=".07"/><ellipse cx="760" cy="430" rx="380" ry="30" fill="#c8d0c8" opacity=".06"/><ellipse cx="1100" cy="414" rx="260" ry="20" fill="#c8d0c8" opacity=".07"/></g>
   </svg>
+  <svg class="moon" viewBox="0 0 340 340" aria-hidden="true"><circle cx="170" cy="170" r="170" fill="#7a0c18" opacity=".18"/><circle cx="170" cy="170" r="96" fill="#7a0c18" opacity=".22"/><circle cx="170" cy="170" r="56" fill="#c8402a"/><circle cx="154" cy="158" r="10" fill="#a8301e"/><circle cx="186" cy="188" r="7" fill="#a8301e"/><circle cx="178" cy="148" r="4" fill="#a8301e"/></svg>
   <div class="in">
    <h1>Kuyang <small>di</small> Lanting<span class="apptag" id="appTag">ID·Banjar·NL</span></h1>
    <p data-i="heroP"></p><p data-i2="heroP" class="sec2"></p>
