@@ -33,6 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ===== Kuyang di Lanting: horror-laag ===== */
 .hero h1{font-family:Creepster,'Grenze Gotisch',Georgia,serif;font-size:clamp(54px,11vw,118px);color:#e8e2d4;text-shadow:0 0 18px rgba(200,20,30,.55),0 4px 0 #3a0408;letter-spacing:.02em}
+h2 .sec2,h3 .sec2,.dlg h2 .sec2{font:italic 600 15px/1.35 Figtree,sans-serif;margin-top:4px;letter-spacing:0}
 .hero h1 small{font-size:.45em;color:#d9b030;text-shadow:none;margin:0 .1em}
 .hero p{color:#d8d2c4}.hero .sec2{color:#d9b030!important}
 .hero .cta .btn.pri{background:#d9b030;color:#120a06}
@@ -162,7 +163,7 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:30px 16px 40px}
  <div class="wrap">
   <section class="daily" aria-label="Zaak van de nacht">
    <div class="ic" id="dIc"></div>
-   <div><h3 data-i="daily"></h3><p id="dTxt"></p></div>
+   <div><h3><span data-i="daily"></span><span data-i2="daily" class="sec2"></span></h3><p id="dTxt"></p></div>
    <button class="btn pri" id="bDaily">Onderzoeken</button>
   </section>
   <section class="daily week" aria-label="Zaak van de week">
@@ -172,11 +173,11 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:30px 16px 40px}
   </section>
  </div>
  <section class="wrap sec" style="padding-top:8px">
-  <h2 data-i="levelsH"></h2><p class="sub" data-i="levelsS"></p>
+  <h2><span data-i="levelsH"></span><span data-i2="levelsH" class="sec2"></span></h2><p class="sub"><span data-i="levelsS"></span><span data-i2="levelsS" class="sec2"></span></p>
   <div class="levels" id="levels"></div>
  </section>
  <section class="wrap sec">
-  <h2 data-i="casesH"></h2><p class="sub" data-i="casesS"></p>
+  <h2><span data-i="casesH"></span><span data-i2="casesH" class="sec2"></span></h2><p class="sub"><span data-i="casesS"></span><span data-i2="casesS" class="sec2"></span></p>
   <div class="cases" id="cases"></div>
  </section>
  <footer data-i="footer"></footer>
@@ -1429,6 +1430,7 @@ const t=(k,...a)=>{const v=TX[LG()][k];return typeof v==='function'?v(...a):v};
 const ti=(k,...a)=>{const v=TX.nl[k];return typeof v==='function'?v(...a):v};
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 const sec=h=>BOTH()?`<span class="sec2">${h}</span>`:'';
+const t2=(k,...a)=>{const v=TX.nl[k];return sec(esc(typeof v==='function'?v(...a):v))};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=t=>{t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
@@ -1510,7 +1512,7 @@ function renderHome(){
  $('#bDaily').textContent=done?t('dAgain'):t('dGo');
  $('#levels').innerHTML=LEVELS.slice(0,5).map((L,l)=>{const n=levelDone(l);return `<button class="lvl" data-l="${l}"><div class="top">${miniMap(l)}<div><h3>${t('levels')[l]}</h3>${sec(TX.nl.levels[l])}<div class="meta">${L.n}×${L.n} · ${t('suspectsN',L.n-1)}</div><div class="meta">${t('solvedN',n)}</div>${L.liar?`<div class="meta" style="color:var(--bad);font-weight:700">${t('liarCard')}</div>`:''}</div></div><div class="bar"><i style="width:${Math.min(100,n*10)}%"></i></div><span class="meta">${t('tapNew')}</span></button>`}).join('');
  $('#cases').innerHTML=STORIES.map((c,i)=>{const dn=S.done[(c.l+1)+'-'+c.s];return `<button class="case ${dn?'done':''}" data-i="${i}"><span class="no">${i+1}</span><span><b>${esc(stT(i))}</b>${sec(esc(STX.nl[i][0]))}<span>${t('levels')[c.l]}${dn?` · <span class="stars">${starStr(dn.st)}</span> · ${fmt(dn.t)}`:''}</span></span></button>`}).join('');
- {const[y,w]=isoWeek(),ws=weekSeed(),dn=S.done['6-'+ws],arc=w%4;$('#wkT').textContent=t('weekly')+': '+t('arcs')[arc][0];$('#wkP').innerHTML=esc(t('weekSub',w))+(dn?` · <span class="stars">${starStr(dn.st)}</span>`:'');$('#wkIc').innerHTML=`<span><b>${w}</b><small>${LG()==='id'?'minggu':'week'}</small></span>`;$('#bWeek').textContent=t('weekGo')}
+ {const[y,w]=isoWeek(),ws=weekSeed(),dn=S.done['6-'+ws],arc=w%4;$('#wkT').innerHTML=esc(t('weekly')+': '+t('arcs')[arc][0])+sec(esc(TX.nl.weekly+': '+TX.nl.arcs[arc][0]));$('#wkP').innerHTML=esc(t('weekSub',w))+(dn?` · <span class="stars">${starStr(dn.st)}</span>`:'');$('#wkIc').innerHTML=`<span><b>${w}</b><small>${LG()==='id'?'minggu':'week'}</small></span>`;$('#bWeek').textContent=t('weekGo')}
  const L=S.last;$('#bResume').hidden=!(L&&S.prog[(L.l+1)+'-'+L.s]);
  $('#bTut').textContent=S.tutDone?t('tutB'):t('first');$('#bTut').classList.toggle('pri',!S.tutDone&&$('#bResume').hidden);
 }
@@ -1519,7 +1521,7 @@ $('#cases').addEventListener('click',e=>{const b=e.target.closest('.case');if(!b
 $('#bDaily').onclick=()=>startCase(dailyLevel(),today(),{daily:1});
 $('#bWeek').onclick=()=>startCase(5,weekSeed(),{weekly:isoWeek()[1]%4});
 $('#bResume').onclick=()=>{const L=S.last;startCase(L.l,L.s,L.meta)};
-$('#bCode').onclick=()=>modal(`<h2>${t('codeIn')}</h2><p>${t('codeInP')}</p>${sec(TX.nl.codeInP)}<input class="inp" id="cIn" placeholder="${t('codePh')}" inputmode="numeric" autocomplete="off" data-f><p id="cErr" style="color:var(--bad)" hidden>${t('codeErr')}</p><div class="acts"><button class="btn" data-x>${t('cancel')}</button><button class="btn pri" id="cGo">${t('open')}</button></div>`,d=>{bindClose(d);const go=()=>{const m=/^\s*([1-6])\s*-\s*(\d{1,9})\s*$/.exec(d.querySelector('#cIn').value);if(!m){d.querySelector('#cErr').hidden=false;return}closeM();startCase(+m[1]-1,+m[2])};d.querySelector('#cGo').onclick=go;d.querySelector('#cIn').onkeydown=e=>{if(e.key==='Enter')go()}});
+$('#bCode').onclick=()=>modal(`<h2>${t('codeIn')}${t2('codeIn')}</h2><p>${t('codeInP')}</p>${sec(TX.nl.codeInP)}<input class="inp" id="cIn" placeholder="${t('codePh')}" inputmode="numeric" autocomplete="off" data-f><p id="cErr" style="color:var(--bad)" hidden>${t('codeErr')}</p><div class="acts"><button class="btn" data-x>${t('cancel')}</button><button class="btn pri" id="cGo">${t('open')}</button></div>`,d=>{bindClose(d);const go=()=>{const m=/^\s*([1-6])\s*-\s*(\d{1,9})\s*$/.exec(d.querySelector('#cIn').value);if(!m){d.querySelector('#cErr').hidden=false;return}closeM();startCase(+m[1]-1,+m[2])};d.querySelector('#cGo').onclick=go;d.querySelector('#cIn').onkeydown=e=>{if(e.key==='Enter')go()}});
 $('#bDossier').onclick=()=>openDossier();
 /* ---------- spel ---------- */
 let G=null,timerId=null,cells=[];
@@ -1551,7 +1553,7 @@ async function startCase(l,s,meta){
  const chap=(lg,i)=>TX[lg].arcs[meta.weekly][i].replace('{V}',personName(P,0,lg));
  const intro=meta.weekly!=null?chap(LG(),1):st?stI(meta.story):t('introGen',nm(0),P.N-1),introI=meta.weekly!=null?chap('nl',1):st?STX.nl[meta.story][1]:ti('introGen',personName(P,0,'nl'),P.N-1);
  if(pr)msg(t('welcome',fmt(G.time)));else msg(t('start'));
- if(!pr)modal(`<h2>${esc(st?stT(meta.story):t('newCase'))}</h2><div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none">${victimPortrait()}</div><p>${esc(intro)}${sec(esc(introI))}</p></div><p style="color:var(--mut)">${t('suspects')}: ${P.cast.map(k=>esc(LG()==='id'?CAST[k].id:CAST[k].n)).join(', ')}.</p>${P.liar?`<p style="background:var(--bad);color:#fff;border-radius:12px;padding:10px 14px;font-weight:600">${t('liarNote')}${sec(TX.nl.liarNote)}</p>`:''}<div class="acts"><button class="btn" id="iR">${t('rulesT')}</button><button class="btn pri" data-x data-f>${t('begin')}</button></div>`,d=>{bindClose(d);d.querySelector('#iR').onclick=()=>modal(rulesHtml(),bindClose)});
+ if(!pr)modal(`<h2>${esc(st?stT(meta.story):t('newCase'))}${st?sec(esc(STX.nl[meta.story][0])):t2('newCase')}</h2><div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none">${victimPortrait()}</div><p>${esc(intro)}${sec(esc(introI))}</p></div><p style="color:var(--mut)">${t('suspects')}: ${P.cast.map(k=>esc(LG()==='id'?CAST[k].id:CAST[k].n)).join(', ')}.</p>${P.liar?`<p style="background:var(--bad);color:#fff;border-radius:12px;padding:10px 14px;font-weight:600">${t('liarNote')}${sec(TX.nl.liarNote)}</p>`:''}<div class="acts"><button class="btn" id="iR">${t('rulesT')}</button><button class="btn pri" data-x data-f>${t('begin')}</button></div>`,d=>{bindClose(d);d.querySelector('#iR').onclick=()=>modal(rulesHtml(),bindClose)});
  clearInterval(timerId);timerId=setInterval(()=>{if(!G||G.solved||$('#game').hidden||!$('#ov').hidden||document.hidden)return;G.time++;$('#gTime').textContent=fmt(G.time);if(G.time%5===0)persist()},1000);
  $('#gTime').textContent=fmt(G.time);
 }
@@ -1612,7 +1614,7 @@ function render(){
  persist();tutAfterRender();chapterCheck();helpers();
 }
 function chapterCheck(){if(!G||G.meta.weekly==null||G.ch2||G.solved)return;const n=G.place.filter(c=>c>=0).length;if(n<Math.ceil(G.P.N/2))return;G.ch2=1;
- const a=TX[LG()].arcs[G.meta.weekly][2],b=TX.nl.arcs[G.meta.weekly][2];setTimeout(()=>modal(`<h2>${t('chapter')} 2</h2><p>${esc(a)}${sec(esc(b))}</p><div class="acts"><button class="btn pri" data-x data-f>${t('tutNext')}</button></div>`,bindClose),400)}
+ const a=TX[LG()].arcs[G.meta.weekly][2],b=TX.nl.arcs[G.meta.weekly][2];setTimeout(()=>modal(`<h2>${t('chapter')} 2${sec(TX.nl.chapter+' 2')}</h2><p>${esc(a)}${sec(esc(b))}</p><div class="acts"><button class="btn pri" data-x data-f>${t('tutNext')}</button></div>`,bindClose),400)}
 function helpers(){if(!G)return;const P=G.P,N=P.N;
  const PT=P.liar?Object.assign({},P,{clues:[]}):P,X=ctxOf(PT),D=baseDomains(PT,X);
  const ok=(p,c,ign)=>{if(!D[p][c])return false;const y=c/N|0,x=c%N;for(let q=0;q<N;q++){if(q===p)continue;const o=G.place[q];if(o<0)continue;if((o/N|0)===y||o%N===x)return false}for(const pr of X.pairs[p]){const o=G.place[pr.q];if(o>=0&&!pr.f(c,o))return false}return true};
@@ -1694,12 +1696,12 @@ $('#bHint').onclick=()=>{
 };
 function accuse(){
  const P=G.P;
- modal(`<h2>${t('accT')}</h2><p>${esc(t('accP',nm(0)))}</p>${sec(esc(ti('accP',personName(P,0,'id'))))}${G.meta.tut?(sayCoach('tutAcc'),'')+`<p style="background:var(--wine);color:#fff4df;border-radius:12px;padding:10px 14px">${t('tutAcc')}${BOTH()?`<span class="sec2" style="color:#ffd99a">${TX.nl.tutAcc}</span>`:''}</p>`:''}<div class="sus">${[...Array(P.N).keys()].slice(1).map(p=>`<button data-p="${p}"><span class="pt">${ptr(p)}</span>${esc(nm(p))}</button>`).join('')}</div><p id="aMsg" style="color:var(--bad)" aria-live="polite"></p>`,d=>{
+ modal(`<h2>${t('accT')}${t2('accT')}</h2><p>${esc(t('accP',nm(0)))}</p>${sec(esc(ti('accP',personName(P,0,'id'))))}${G.meta.tut?(sayCoach('tutAcc'),'')+`<p style="background:var(--wine);color:#fff4df;border-radius:12px;padding:10px 14px">${t('tutAcc')}${BOTH()?`<span class="sec2" style="color:#ffd99a">${TX.nl.tutAcc}</span>`:''}</p>`:''}<div class="sus">${[...Array(P.N).keys()].slice(1).map(p=>`<button data-p="${p}"><span class="pt">${ptr(p)}</span>${esc(nm(p))}</button>`).join('')}</div><p id="aMsg" style="color:var(--bad)" aria-live="polite"></p>`,d=>{
   d.querySelector('.sus').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=+b.dataset.p;
    if(p===P.murderer){b.querySelector('.pt').innerHTML=ptr(p,'scared');b.classList.add('caught');if(G.meta.tut){setTimeout(()=>{closeM();snd('win');tutFinished()},700)}else setTimeout(accuseWeapon,900)}else{G.wrong++;snd('dun');if(S.scare&&Math.random()<.35)flicker();b.querySelector('.pt').innerHTML=ptr(p,'angry');b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');d.querySelector('#aMsg').textContent=t('alibi',nm(p))}}},true);
 }
 function accuseWeapon(){const P=G.P;if(!P.weapons){reveal();return}
- modal(`<h2>${t('accW')}</h2><p>${esc(t('accWP',nm(P.murderer)))}</p>${sec(esc(ti('accWP',personName(P,P.murderer,'id'))))}<div class="sus">${P.weapons.map((w,i)=>`<button data-w="${i}"><span class="pt wp">${weaponSvg(w.k)}</span>${esc(wName(i))}</button>`).join('')}</div><p id="aMsg" style="color:var(--bad)" aria-live="polite"></p>`,d=>{
+ modal(`<h2>${t('accW')}${t2('accW')}</h2><p>${esc(t('accWP',nm(P.murderer)))}</p>${sec(esc(ti('accWP',personName(P,P.murderer,'id'))))}<div class="sus">${P.weapons.map((w,i)=>`<button data-w="${i}"><span class="pt wp">${weaponSvg(w.k)}</span>${esc(wName(i))}</button>`).join('')}</div><p id="aMsg" style="color:var(--bad)" aria-live="polite"></p>`,d=>{
   d.querySelector('.sus').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.w;
    if(i===P.weapon){b.classList.add('caught');setTimeout(reveal,600)}else{G.wrong++;snd('dun');b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');d.querySelector('#aMsg').textContent=t('wrongW',wName(i))}}},true);
 }
@@ -1726,7 +1728,7 @@ function goHome(){persist();hush();$('#coach').hidden=true;$('#guideV').hidden=t
 $('#bBack').onclick=goHome;
 $('#bSnd').onclick=()=>{S.snd=S.snd?0:1;save();$('#bSnd').innerHTML=sndIcon();snd('place')};
 $('#bMenu').onclick=()=>{
- modal(`<h2>${t('menu')}</h2><div class="toggle"><span><b>${t('aidT')}</b><br><span style="color:var(--mut);font-size:14px">${t('aidP')}</span></span><button class="btn" id="mAid" aria-pressed="${!!S.aid}">${S.aid?t('on'):t('off')}</button></div>
+ modal(`<h2>${t('menu')}${t2('menu')}</h2><div class="toggle"><span><b>${t('aidT')}</b><br><span style="color:var(--mut);font-size:14px">${t('aidP')}</span></span><button class="btn" id="mAid" aria-pressed="${!!S.aid}">${S.aid?t('on'):t('off')}</button></div>
  <div class="toggle"><span><b>${t('autoXT')}</b><br><span style="color:var(--mut);font-size:14px">${t('autoXP')}</span></span><button class="btn" id="mAX">${S.autoX?t('on'):t('off')}</button></div>
  <div class="toggle"><span><b>${t('errT')}</b><br><span style="color:var(--mut);font-size:14px">${t('errP')}</span></span><button class="btn" id="mER">${S.errNow?t('on'):t('off')}</button></div>
  ${a11yRows()}
@@ -1786,7 +1788,7 @@ $('#coachNext').onclick=()=>{if(G&&G.meta.tut)tutEnter(G.tstep+1)};
 $('#coachStop').onclick=()=>{hush();$('#coach').hidden=true;goHome()};
 function tutFinished(){
  S.tutDone=1;save();sayCoach('tutDoneP');unlock('tutor');
- modal(`<h2>${t('tutDoneT')}</h2><div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none">${portrait('nini','#3a2a4a')}</div><p>${t('tutDoneP')}${sec(TX.nl.tutDoneP)}</p></div><div class="bigstars">★★★</div><div class="acts"><button class="btn" id="tH">${t('toHome')}</button><button class="btn" id="tR">${t('tutReal')}</button><button class="btn pri" id="tT" data-f>${t('tutTricks')}</button></div>`,d=>{
+ modal(`<h2>${t('tutDoneT')}${t2('tutDoneT')}</h2><div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none">${portrait('nini','#3a2a4a')}</div><p>${t('tutDoneP')}${sec(TX.nl.tutDoneP)}</p></div><div class="bigstars">★★★</div><div class="acts"><button class="btn" id="tH">${t('toHome')}</button><button class="btn" id="tR">${t('tutReal')}</button><button class="btn pri" id="tT" data-f>${t('tutTricks')}</button></div>`,d=>{
   d.querySelector('#tH').onclick=()=>{closeM();goHome()};
   d.querySelector('#tR').onclick=()=>{closeM();startCase(0,10000+Math.floor(Math.random()*89999))};
   d.querySelector('#tT').onclick=()=>{closeM();openGuide('g-tricks')};
@@ -1842,12 +1844,12 @@ function renderGuide(){
  const L=TX[LG()],I=TX.nl,nav=L.gNav,ids=['g-rules','g-clues','g-ctl','g-tricks','g-video'];
  $('#gTitle').textContent=t('guideB');
  $('#gBody').innerHTML=`<p class="gintro">${t('gIntro')}${sec(I.gIntro)}</p><div class="row3"><button class="btn pri" id="gTut">${t('tutB')}</button>${ids.map((id,i)=>`<a class="btn" href="#${id}" data-go="${id}">${nav[i]}</a>`).join('')}</div>
- <section id="g-rules"><h2>${nav[0]}</h2><div class="ggrid">${L.gRules.map((r,i)=>card(GD.rules[i](),r[0],r[1],I.gRules[i][0],I.gRules[i][1])).join('')}</div></section>
- <section id="g-clues"><h2>${nav[1]}</h2><div class="gdiag">${GD.clues.map((f,i)=>`<figure>${f()}<figcaption>${L.gDiag[i]}${BOTH()?`<span class="sec2">${I.gDiag[i]}</span>`:''}</figcaption></figure>`).join('')}</div>
+ <section id="g-rules"><h2>${nav[0]}${sec(I.gNav[0])}</h2><div class="ggrid">${L.gRules.map((r,i)=>card(GD.rules[i](),r[0],r[1],I.gRules[i][0],I.gRules[i][1])).join('')}</div></section>
+ <section id="g-clues"><h2>${nav[1]}${sec(I.gNav[1])}</h2><div class="gdiag">${GD.clues.map((f,i)=>`<figure>${f()}<figcaption>${L.gDiag[i]}${BOTH()?`<span class="sec2">${I.gDiag[i]}</span>`:''}</figcaption></figure>`).join('')}</div>
   <dl class="gdl">${L.gClues.map((c,i)=>`<div><dt>${c[0]}${BOTH()?`<span class="sec2">${I.gClues[i][0]}</span>`:''}</dt><dd>${c[1]}${sec(I.gClues[i][1])}</dd></div>`).join('')}</dl></section>
- <section id="g-ctl"><h2>${nav[2]}</h2><dl class="gdl">${L.gCtl.map((c,i)=>`<div><dt>${c[0]}${BOTH()?`<span class="sec2">${I.gCtl[i][0]}</span>`:''}</dt><dd>${c[1]}${sec(I.gCtl[i][1])}</dd></div>`).join('')}</dl></section>
- <section id="g-tricks"><h2>${nav[3]}</h2><div class="ggrid">${L.gTricks.map((r,i)=>card(GD.tricks[i](),`<span class="tn">${i+1}</span>${r[0]}`,r[1],I.gTricks[i][0],I.gTricks[i][1])).join('')}</div></section>
- <section id="g-video"><h2>${nav[4]}</h2><div class="vsel"><button class="btn" data-v="nl" aria-pressed="${LG()==='nl'}">Nederlands</button><button class="btn" data-v="id" aria-pressed="${LG()==='id'}">Bahasa Indonesia</button><button class="btn" id="gVoice"></button></div><p class="vnone" id="vNoVoice" hidden></p><video id="gVid" controls playsinline preload="metadata" src="tutorial-${LG()}.mp4"></video><p class="vnone" id="vNone" hidden>${t('vidNone')}</p></section>`;
+ <section id="g-ctl"><h2>${nav[2]}${sec(I.gNav[2])}</h2><dl class="gdl">${L.gCtl.map((c,i)=>`<div><dt>${c[0]}${BOTH()?`<span class="sec2">${I.gCtl[i][0]}</span>`:''}</dt><dd>${c[1]}${sec(I.gCtl[i][1])}</dd></div>`).join('')}</dl></section>
+ <section id="g-tricks"><h2>${nav[3]}${sec(I.gNav[3])}</h2><div class="ggrid">${L.gTricks.map((r,i)=>card(GD.tricks[i](),`<span class="tn">${i+1}</span>${r[0]}`,r[1],I.gTricks[i][0],I.gTricks[i][1])).join('')}</div></section>
+ <section id="g-video"><h2>${nav[4]}${sec(I.gNav[4])}</h2><div class="vsel"><button class="btn" data-v="nl" aria-pressed="${LG()==='nl'}">Nederlands</button><button class="btn" data-v="id" aria-pressed="${LG()==='id'}">Bahasa Indonesia</button><button class="btn" id="gVoice"></button></div><p class="vnone" id="vNoVoice" hidden></p><video id="gVid" controls playsinline preload="metadata" src="tutorial-${LG()}.mp4"></video><p class="vnone" id="vNone" hidden>${t('vidNone')}</p></section>`;
  const v=$('#gVid');v.onerror=()=>{v.hidden=true;$('#vNone').hidden=false};
  let vl=LG();const nv=()=>{const el=$('#vNoVoice');const miss=HAS_TTS&&S.voice&&speechSynthesis.getVoices().length&&!pickVoice(vl);el.hidden=!miss;el.textContent=t('noVoice')};
  bindVideoVoice(v,vl);voiceBtn($('#gVoice'));nv();if(HAS_TTS)speechSynthesis.addEventListener('voiceschanged',nv,{once:true});
@@ -1930,10 +1932,10 @@ function renderDossier(){
  <div class="rank"><div style="width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid #fff4df;flex:none">${portrait('nini','#3a2a4a')}</div><div><span>${t('rank')}</span><b>${t('ranks')[ri]}</b><span>${t('dosLine',n,stars,nx)}</span></div></div>
  <div class="kpis"><div><b>${n}</b><span>${t('solvedC','').trim()}</span></div><div><b>${fmt(tot)}</b><span>${LG()==='id'?'total waktu':'totale speurtijd'}</span></div><div><b>${st}</b><span>${t('streak',st).replace(/^\d+\s*/,'')}</span></div><div><b>${got}/${ACH.length}</b><span>${t('achT').toLowerCase()}</span></div></div>
  <section><h2>${t('achT')} <small>${t('achCount',got,ACH.length)}</small></h2><div class="vitrine">${ACH.map(a=>{const on=!!S.ach[a.k];return `<div class="badge${on?' on':''}" title="${esc(achDesc(a))}"><span class="bi">${badgeSvg(a.g,on)}</span><b>${esc(achName(a))}</b><small>${esc(achDesc(a))}</small>${BOTH()?`<small class="sec2">${esc(a.nl[0])}</small>`:''}</div>`}).join('')}</div></section>
- <section><h2>${t('statsT')}</h2><table class="stt"><thead><tr><th></th><th class="num">#</th><th class="num">${t('avg')}</th><th class="num">${t('best')}</th></tr></thead><tbody>${rows}</tbody></table>
+ <section><h2>${t('statsT')}${t2('statsT')}</h2><table class="stt"><thead><tr><th></th><th class="num">#</th><th class="num">${t('avg')}</th><th class="num">${t('best')}</th></tr></thead><tbody>${rows}</tbody></table>
   <p class="mut">${t('played',S.hist.length,fmt(tot))} · ${t('hintAvg',hAvg)}</p>
   <div class="chips">${LEVELS.map((L,l)=>`<button class="chip" data-cl="${l}" aria-pressed="${l===chartL}">${t('levels')[l]}</button>`).join('')}</div><div id="chart"></div></section>
- <section><h2>${t('diaryT')}</h2><p class="mut">${t('diaryP')}</p><div class="pages">${STORIES.map((c,i)=>{const on=!!S.done[(c.l+1)+'-'+c.s];return `<article class="page${on?'':' lock'}"><b>${i+1}. ${esc(stT(i))}</b><p>${on?esc(DIARY[LG()][i]):t('diaryLock')}</p>${on&&BOTH()?`<p class="sec2">${esc(DIARY.nl[i])}</p>`:''}</article>`}).join('')}</div></section>
+ <section><h2>${t('diaryT')}${t2('diaryT')}</h2><p class="mut">${t('diaryP')}</p><div class="pages">${STORIES.map((c,i)=>{const on=!!S.done[(c.l+1)+'-'+c.s];return `<article class="page${on?'':' lock'}"><b>${i+1}. ${esc(stT(i))}</b><p>${on?esc(DIARY[LG()][i]):t('diaryLock')}</p>${on&&BOTH()?`<p class="sec2">${esc(DIARY.nl[i])}</p>`:''}</article>`}).join('')}</div></section>
  <p class="mut">${t('dosNote')}</p><div><button class="btn danger" id="dReset">${t('rsB')}</button></div>`;
  $('#dReset').onclick=openReset;
  drawChart();
@@ -1980,7 +1982,7 @@ function a11yRows(){return `<div class="toggle"><span><b>${t('fsT')}</b><br><spa
  <details class="keys"><summary><b>${t('keysT')}</b></summary><p>${t('keys')}</p></details>`}
 document.addEventListener('click',e=>{const f=e.target.closest('.fsrow [data-fs]');if(f){S.fs=+f.dataset.fs;save();applyA11y();f.parentNode.innerHTML=fsBtns();return}
  const c=e.target.closest('[data-cbt]');if(c){S.cb=S.cb?0:1;save();applyA11y();c.textContent=S.cb?t('on'):t('off')}});
-$('#bSet').onclick=()=>modal(`<h2>${LG()==='id'?'Pengaturan':'Instellingen'}</h2>${a11yRows()}
+$('#bSet').onclick=()=>modal(`<h2>${LG()==='id'?'Pengaturan':'Instellingen'}${sec('Instellingen')}</h2>${a11yRows()}
  <div class="toggle"><span><b>${t('autoXT')}</b><br><span style="color:var(--mut);font-size:14px">${t('autoXP')}</span></span><button class="btn" id="sAX">${S.autoX?t('on'):t('off')}</button></div>
  <div class="toggle"><span><b>${t('errT')}</b><br><span style="color:var(--mut);font-size:14px">${t('errP')}</span></span><button class="btn" id="sER">${S.errNow?t('on'):t('off')}</button></div>
  <div class="toggle"><span><b>${S.voice?t('voiceOn'):t('voiceOff')}</b></span><button class="btn" id="sVO">${S.voice?t('on'):t('off')}</button></div>
@@ -2001,7 +2003,7 @@ applyA11y();
 /* ---------- voortgang wissen ---------- */
 const RST=[['done','rsDone'],['hist','rsHist'],['ach','rsAch'],['daily','rsDaily'],['prog','rsProg'],['tut','rsTut'],['set','rsSet']];
 function openReset(){
- modal(`<h2>${t('rsT')}</h2><p>${t('rsP')}</p>
+ modal(`<h2>${t('rsT')}${t2('rsT')}</h2><p>${t('rsP')}</p>
  <div class="rsl">${RST.map(([k,lab])=>`<label class="rsi"><input type="checkbox" data-rk="${k}"><span><b>${t(lab)[0]}</b><small>${t(lab)[1]}</small></span></label>`).join('')}</div>
  <label class="rsi lvsel"><span><b>${t('rsLv')}</b><small>${t('rsLvP')}</small></span><select class="inp" id="rLv"><option value="-1">${t('rsAllLv')}</option>${LEVELS.map((L,l)=>`<option value="${l}">${t('levels')[l]}</option>`).join('')}</select></label>
  <div class="acts" style="justify-content:space-between"><button class="btn danger" id="rAll">${t('rsEverything')}</button><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-x>${t('cancel')}</button><button class="btn danger" id="rGo" disabled>${t('rsGo')}</button></span></div>
@@ -2043,9 +2045,9 @@ function maybePeek(){if(!S.scare||!G||G.meta.tut||G.peeked||G.solved||G.time<40|
  setTimeout(()=>{el.remove();msg(t('peek'))},1300)}
 function reveal(){
  const P=G.P,k=ghostOf(P);G.ghost=k;const M=nm(P.murderer),Mi=M;
- if(!k){snd('heart');modal(`<h2>${t('humanT')}</h2><div class="ghrow"><span class="pt">${ptr(P.murderer,'scared')}</span><p>${esc(t('human',M))}${sec(esc(TX.nl.human(Mi)))}</p></div><div class="acts"><button class="btn pri" id="ghGo" data-f>${t('ghGo')}</button></div>`,d=>{d.querySelector('#ghGo').onclick=solvedNews},true);return}
+ if(!k){snd('heart');modal(`<h2>${t('humanT')}${t2('humanT')}</h2><div class="ghrow"><span class="pt">${ptr(P.murderer,'scared')}</span><p>${esc(t('human',M))}${sec(esc(TX.nl.human(Mi)))}</p></div><div class="acts"><button class="btn pri" id="ghGo" data-f>${t('ghGo')}</button></div>`,d=>{d.querySelector('#ghGo').onclick=solvedNews},true);return}
  const show=()=>{snd('laugh');const B=GHB[k];
-  modal(`<div class="ghost"><div class="gimg">${ghostSvg(k)}</div><h2>${t('ghT')}</h2><p>${esc(GHT[LG()][k](M))}</p>${sec(esc(GHT.nl[k](Mi)))}<p class="bjn"><q>${esc(B[0])}</q><button class="trb" data-gtr aria-expanded="false">${LG()==='id'?'Banjar → Indonesia':'Banjar → Nederlands'}</button></p><p class="cl3" hidden>${esc(LG()==='id'?B[1]:B[2])}${BOTH()?' · '+esc(B[2]):''}</p><div class="acts"><button class="btn pri" id="ghGo" data-f>${t('ghGo')}</button></div></div>`,d=>{
+  modal(`<div class="ghost"><div class="gimg">${ghostSvg(k)}</div><h2>${t('ghT')}${t2('ghT')}</h2><p>${esc(GHT[LG()][k](M))}</p>${sec(esc(GHT.nl[k](Mi)))}<p class="bjn"><q>${esc(B[0])}</q><button class="trb" data-gtr aria-expanded="false">${LG()==='id'?'Banjar → Indonesia':'Banjar → Nederlands'}</button></p><p class="cl3" hidden>${esc(LG()==='id'?B[1]:B[2])}${BOTH()?' · '+esc(B[2]):''}</p><div class="acts"><button class="btn pri" id="ghGo" data-f>${t('ghGo')}</button></div></div>`,d=>{
    d.querySelector('#ghGo').onclick=solvedNews;const tb=d.querySelector('[data-gtr]');tb.onclick=()=>{const on=tb.getAttribute('aria-expanded')!=='true';tb.setAttribute('aria-expanded',on);d.querySelector('.cl3').hidden=!on}},true)};
  setTimeout(()=>jumpscare(k,show),S.scare?500:0);
 }
