@@ -1,0 +1,6 @@
+Kuyang di Lanting – installeerbare web-app
+
+Zet alle bestanden uit deze map samen op een website (bijvoorbeeld GitHub Pages).
+Open de pagina op je telefoon en kies "Toevoegen aan startscherm" of "App installeren".
+Na het eerste bezoek werkt de app ook zonder internet.
+Je voortgang staat alleen op je eigen toestel, los van je andere Murdoku-apps.
