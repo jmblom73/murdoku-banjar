@@ -109,7 +109,7 @@ html.flick body{animation:flick .9s steps(1)}@keyframes flick{0%,20%,45%{filter:
 .lvl:hover{transform:translateY(-2px);border-color:var(--acc)}
 .lvl .mini{aspect-ratio:1;width:84px;flex:none;border-radius:8px;overflow:hidden;border:3px solid #2a1a14;display:grid;box-shadow:0 6px 0 -2px rgba(0,0,0,.15)}
 .lvl .top{display:flex;gap:14px;align-items:center}
-.lvl h3{font-size:clamp(19px,2.2vw,24px);overflow-wrap:anywhere}.lvl .meta{color:var(--mut);font-size:14px}
+.lvl h3{font-size:clamp(18px,2vw,22px);overflow-wrap:normal;word-break:normal}.lvl .mini{width:70px!important}.lvl .meta{color:var(--mut);font-size:14px}
 .lvl .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.lvl .bar i{display:block;height:100%;background:var(--brass)}
 .cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .case{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
@@ -153,7 +153,7 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:30px 16px 40px}
    <h1>Kuyang <small>di</small> Lanting<span class="apptag" id="appTag">ID·Banjar·NL</span></h1>
    <p data-i="heroP"></p><p data-i2="heroP" class="sec2"></p>
    <div class="cta"><button class="btn pri" id="bResume" hidden data-i="resume"></button><button class="btn" id="bTut" data-i="tutB"></button><button class="btn" id="bGuide" data-i="guideB"></button><button class="btn" id="bDossier" data-i="dossierB"></button><button class="btn" id="bVoc" data-i="vocB"></button><button class="btn" id="bCode" data-i="codeB"></button></div>
-   <div class="segrow"><div class="langseg" role="group" aria-label="Taal / Bahasa"><button data-lang="nl">Nederlands</button><button data-lang="id">Indonesia + Banjar</button><button data-lang="both">NL + ID</button></div>
+   <div class="segrow"><div class="langseg" role="group" aria-label="Taal / Bahasa"><button data-lang="id">Indonesia + Banjar</button><button data-lang="nl">Nederlands</button><button data-lang="both">Indonesia + Belanda</button></div>
    <div class="langseg modeseg" role="group" id="modeSeg"><button data-mode="auto"></button><button data-mode="light"></button><button data-mode="dark"></button></div><button class="btn setb" id="bSet" aria-label="Instellingen / Pengaturan"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>
   </div>
  </header>
@@ -1419,12 +1419,12 @@ window.VCUES={"nl": [[0, 6.35, "Zo speel je Kuyang di Lanting. Een oefenzaak in 
 const $=s=>document.querySelector(s);
 const KEY=window.STORE_KEY||'kuyang-lanting-v1';
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-S=Object.assign({done:{},prog:{},daily:{streak:0,last:0},snd:1,aid:1,last:null,lang:'nl',voice:1,mode:'dark',autoX:0,errNow:0,scare:1,ver:2},S);
+S=Object.assign({done:{},prog:{},daily:{streak:0,last:0},snd:1,aid:1,last:null,lang:'id',voice:1,mode:'dark',autoX:0,errNow:0,scare:1,ver:2},S);
 if(!S.ver||S.ver<2){S.prog={};S.last=null}S.ver=2;
 if(window.NLONLY){S.lang='nl';document.documentElement.classList.add('nlonly');const pi=ACH.findIndex(x=>x.k==='polyglot');if(pi>=0)ACH.splice(pi,1)}
-const LG=()=>S.lang==='id'?'id':'nl',BOTH=()=>S.lang==='both';
+const LG=()=>S.lang==='nl'?'nl':'id',BOTH=()=>S.lang==='both';
 const t=(k,...a)=>{const v=TX[LG()][k];return typeof v==='function'?v(...a):v};
-const ti=(k,...a)=>{const v=TX.id[k];return typeof v==='function'?v(...a):v};
+const ti=(k,...a)=>{const v=TX.nl[k];return typeof v==='function'?v(...a):v};
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 const sec=h=>BOTH()?`<span class="sec2">${h}</span>`:'';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -1492,7 +1492,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov'&&!$('#dlg').dataset.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden&&!$('#dlg').dataset.lock)closeM()});
 const loading=(on,sub)=>{$('#loading').hidden=!on;if(sub)$('#loadSub').textContent=sub};
 
-function rulesHtml(){return `<h2>${t('rulesB')}</h2>${t('rules')}${BOTH()?`<hr style="border:0;border-top:1px solid var(--line);width:100%"><h2 style="font-size:26px;color:var(--acc)">${TX.id.rulesB}</h2><div style="color:var(--acc)">${TX.id.rules}</div>`:''}<div class="acts"><button class="btn pri" data-x>${t('understood')}</button></div>`}
+function rulesHtml(){return `<h2>${t('rulesB')}</h2>${t('rules')}${BOTH()?`<hr style="border:0;border-top:1px solid var(--line);width:100%"><h2 style="font-size:26px;color:var(--acc)">${TX.nl.rulesB}</h2><div style="color:var(--acc)">${TX.nl.rules}</div>`:''}<div class="acts"><button class="btn pri" data-x>${t('understood')}</button></div>`}
 const bindClose=d=>d.querySelectorAll('[data-x]').forEach(b=>b.onclick=closeM);
 
 /* ---------- startscherm ---------- */
@@ -1506,8 +1506,8 @@ function renderHome(){
  const st=(S.daily.last===today()||S.daily.last===yesterday())?S.daily.streak:0;
  $('#dTxt').innerHTML=`${t('levels')[dl]} · ${LEVELS[dl].n}×${LEVELS[dl].n} · ${done?t('dSolved'):t('dSame')}${st?` · <span class="streak"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>${t('streak',st)}</span>`:''}`;
  $('#bDaily').textContent=done?t('dAgain'):t('dGo');
- $('#levels').innerHTML=LEVELS.slice(0,5).map((L,l)=>{const n=levelDone(l);return `<button class="lvl" data-l="${l}"><div class="top">${miniMap(l)}<div><h3>${t('levels')[l]}</h3>${sec(TX.id.levels[l])}<div class="meta">${L.n}×${L.n} · ${t('suspectsN',L.n-1)}</div><div class="meta">${t('solvedN',n)}</div>${L.liar?`<div class="meta" style="color:var(--bad);font-weight:700">${t('liarCard')}</div>`:''}</div></div><div class="bar"><i style="width:${Math.min(100,n*10)}%"></i></div><span class="meta">${t('tapNew')}</span></button>`}).join('');
- $('#cases').innerHTML=STORIES.map((c,i)=>{const dn=S.done[(c.l+1)+'-'+c.s];return `<button class="case ${dn?'done':''}" data-i="${i}"><span class="no">${i+1}</span><span><b>${esc(stT(i))}</b>${sec(esc(STX.id[i][0]))}<span>${t('levels')[c.l]}${dn?` · <span class="stars">${starStr(dn.st)}</span> · ${fmt(dn.t)}`:''}</span></span></button>`}).join('');
+ $('#levels').innerHTML=LEVELS.slice(0,5).map((L,l)=>{const n=levelDone(l);return `<button class="lvl" data-l="${l}"><div class="top">${miniMap(l)}<div><h3>${t('levels')[l]}</h3>${sec(TX.nl.levels[l])}<div class="meta">${L.n}×${L.n} · ${t('suspectsN',L.n-1)}</div><div class="meta">${t('solvedN',n)}</div>${L.liar?`<div class="meta" style="color:var(--bad);font-weight:700">${t('liarCard')}</div>`:''}</div></div><div class="bar"><i style="width:${Math.min(100,n*10)}%"></i></div><span class="meta">${t('tapNew')}</span></button>`}).join('');
+ $('#cases').innerHTML=STORIES.map((c,i)=>{const dn=S.done[(c.l+1)+'-'+c.s];return `<button class="case ${dn?'done':''}" data-i="${i}"><span class="no">${i+1}</span><span><b>${esc(stT(i))}</b>${sec(esc(STX.nl[i][0]))}<span>${t('levels')[c.l]}${dn?` · <span class="stars">${starStr(dn.st)}</span> · ${fmt(dn.t)}`:''}</span></span></button>`}).join('');
  {const[y,w]=isoWeek(),ws=weekSeed(),dn=S.done['6-'+ws],arc=w%4;$('#wkT').textContent=t('weekly')+': '+t('arcs')[arc][0];$('#wkP').innerHTML=esc(t('weekSub',w))+(dn?` · <span class="stars">${starStr(dn.st)}</span>`:'');$('#wkIc').innerHTML=`<span><b>${w}</b><small>${LG()==='id'?'minggu':'week'}</small></span>`;$('#bWeek').textContent=t('weekGo')}
  const L=S.last;$('#bResume').hidden=!(L&&S.prog[(L.l+1)+'-'+L.s]);
  $('#bTut').textContent=S.tutDone?t('tutB'):t('first');$('#bTut').classList.toggle('pri',!S.tutDone&&$('#bResume').hidden);
@@ -1517,14 +1517,14 @@ $('#cases').addEventListener('click',e=>{const b=e.target.closest('.case');if(!b
 $('#bDaily').onclick=()=>startCase(dailyLevel(),today(),{daily:1});
 $('#bWeek').onclick=()=>startCase(5,weekSeed(),{weekly:isoWeek()[1]%4});
 $('#bResume').onclick=()=>{const L=S.last;startCase(L.l,L.s,L.meta)};
-$('#bCode').onclick=()=>modal(`<h2>${t('codeIn')}</h2><p>${t('codeInP')}</p>${sec(TX.id.codeInP)}<input class="inp" id="cIn" placeholder="${t('codePh')}" inputmode="numeric" autocomplete="off" data-f><p id="cErr" style="color:var(--bad)" hidden>${t('codeErr')}</p><div class="acts"><button class="btn" data-x>${t('cancel')}</button><button class="btn pri" id="cGo">${t('open')}</button></div>`,d=>{bindClose(d);const go=()=>{const m=/^\s*([1-6])\s*-\s*(\d{1,9})\s*$/.exec(d.querySelector('#cIn').value);if(!m){d.querySelector('#cErr').hidden=false;return}closeM();startCase(+m[1]-1,+m[2])};d.querySelector('#cGo').onclick=go;d.querySelector('#cIn').onkeydown=e=>{if(e.key==='Enter')go()}});
+$('#bCode').onclick=()=>modal(`<h2>${t('codeIn')}</h2><p>${t('codeInP')}</p>${sec(TX.nl.codeInP)}<input class="inp" id="cIn" placeholder="${t('codePh')}" inputmode="numeric" autocomplete="off" data-f><p id="cErr" style="color:var(--bad)" hidden>${t('codeErr')}</p><div class="acts"><button class="btn" data-x>${t('cancel')}</button><button class="btn pri" id="cGo">${t('open')}</button></div>`,d=>{bindClose(d);const go=()=>{const m=/^\s*([1-6])\s*-\s*(\d{1,9})\s*$/.exec(d.querySelector('#cIn').value);if(!m){d.querySelector('#cErr').hidden=false;return}closeM();startCase(+m[1]-1,+m[2])};d.querySelector('#cGo').onclick=go;d.querySelector('#cIn').onkeydown=e=>{if(e.key==='Enter')go()}});
 $('#bDossier').onclick=()=>openDossier();
 /* ---------- spel ---------- */
 let G=null,timerId=null,cells=[];
 const nm=p=>personName(G.P,p,LG());
 const objL=o=>LG()==='id'?OBJ[o].id:OBJ[o].l;
 const wAt=c=>(G.P.weapons||[]).findIndex(w=>w.c===c);const wName=(i,lg)=>{const W=WEAP[G.P.weapons[i].k];return (lg||LG())==='id'?W.id:W.l};
-const whereOf=c=>{const P=G.P,N=P.N,o=P.obj[c],r=P.room[c],wi=wAt(c);return `${cap(roomName(P,r,LG()))}, ${COLS[c%N]}${(c/N|0)+1}${o?', '+objL(o):''}${wi>=0?', '+wName(wi):''}${BOTH()?` (${roomName(P,r,'id')}${o?', '+OBJ[o].id:''}${wi>=0?', '+wName(wi,'id'):''})`:''}`};
+const whereOf=c=>{const P=G.P,N=P.N,o=P.obj[c],r=P.room[c],wi=wAt(c);return `${cap(roomName(P,r,LG()))}, ${COLS[c%N]}${(c/N|0)+1}${o?', '+objL(o):''}${wi>=0?', '+wName(wi):''}${BOTH()?` (${roomName(P,r,'nl')}${o?', '+OBJ[o].l:''}${wi>=0?', '+wName(wi,'nl'):''})`:''}`};
 const pcol=p=>p===0?'#3b3540':CAST[G.P.cast[p-1]].bg;
 const ini=p=>p===0?'†':nm(p).split(' ').pop()[0];
 const ptr=(p,mood)=>p===0?victimPortrait():portrait(CAST[G.P.cast[p-1]].k,CAST[G.P.cast[p-1]].bg,mood);
@@ -1547,9 +1547,9 @@ async function startCase(l,s,meta){
  setMode('place');buildBoard();renderPeople();render();
  $('#liarBar').hidden=!P.liar;$('#liarBar').textContent=t('liarNote');
  const chap=(lg,i)=>TX[lg].arcs[meta.weekly][i].replace('{V}',personName(P,0,lg));
- const intro=meta.weekly!=null?chap(LG(),1):st?stI(meta.story):t('introGen',nm(0),P.N-1),introI=meta.weekly!=null?chap('id',1):st?STX.id[meta.story][1]:ti('introGen',personName(P,0,'id'),P.N-1);
+ const intro=meta.weekly!=null?chap(LG(),1):st?stI(meta.story):t('introGen',nm(0),P.N-1),introI=meta.weekly!=null?chap('nl',1):st?STX.nl[meta.story][1]:ti('introGen',personName(P,0,'nl'),P.N-1);
  if(pr)msg(t('welcome',fmt(G.time)));else msg(t('start'));
- if(!pr)modal(`<h2>${esc(st?stT(meta.story):t('newCase'))}</h2><div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none">${victimPortrait()}</div><p>${esc(intro)}${sec(esc(introI))}</p></div><p style="color:var(--mut)">${t('suspects')}: ${P.cast.map(k=>esc(LG()==='id'?CAST[k].id:CAST[k].n)).join(', ')}.</p>${P.liar?`<p style="background:var(--bad);color:#fff;border-radius:12px;padding:10px 14px;font-weight:600">${t('liarNote')}${sec(TX.id.liarNote)}</p>`:''}<div class="acts"><button class="btn" id="iR">${t('rulesT')}</button><button class="btn pri" data-x data-f>${t('begin')}</button></div>`,d=>{bindClose(d);d.querySelector('#iR').onclick=()=>modal(rulesHtml(),bindClose)});
+ if(!pr)modal(`<h2>${esc(st?stT(meta.story):t('newCase'))}</h2><div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none">${victimPortrait()}</div><p>${esc(intro)}${sec(esc(introI))}</p></div><p style="color:var(--mut)">${t('suspects')}: ${P.cast.map(k=>esc(LG()==='id'?CAST[k].id:CAST[k].n)).join(', ')}.</p>${P.liar?`<p style="background:var(--bad);color:#fff;border-radius:12px;padding:10px 14px;font-weight:600">${t('liarNote')}${sec(TX.nl.liarNote)}</p>`:''}<div class="acts"><button class="btn" id="iR">${t('rulesT')}</button><button class="btn pri" data-x data-f>${t('begin')}</button></div>`,d=>{bindClose(d);d.querySelector('#iR').onclick=()=>modal(rulesHtml(),bindClose)});
  clearInterval(timerId);timerId=setInterval(()=>{if(!G||G.solved||$('#game').hidden||!$('#ov').hidden||document.hidden)return;G.time++;$('#gTime').textContent=fmt(G.time);if(G.time%5===0)persist()},1000);
  $('#gTime').textContent=fmt(G.time);
 }
@@ -1610,7 +1610,7 @@ function render(){
  persist();tutAfterRender();chapterCheck();helpers();
 }
 function chapterCheck(){if(!G||G.meta.weekly==null||G.ch2||G.solved)return;const n=G.place.filter(c=>c>=0).length;if(n<Math.ceil(G.P.N/2))return;G.ch2=1;
- const a=TX[LG()].arcs[G.meta.weekly][2],b=TX.id.arcs[G.meta.weekly][2];setTimeout(()=>modal(`<h2>${t('chapter')} 2</h2><p>${esc(a)}${sec(esc(b))}</p><div class="acts"><button class="btn pri" data-x data-f>${t('tutNext')}</button></div>`,bindClose),400)}
+ const a=TX[LG()].arcs[G.meta.weekly][2],b=TX.nl.arcs[G.meta.weekly][2];setTimeout(()=>modal(`<h2>${t('chapter')} 2</h2><p>${esc(a)}${sec(esc(b))}</p><div class="acts"><button class="btn pri" data-x data-f>${t('tutNext')}</button></div>`,bindClose),400)}
 function helpers(){if(!G)return;const P=G.P,N=P.N;
  const PT=P.liar?Object.assign({},P,{clues:[]}):P,X=ctxOf(PT),D=baseDomains(PT,X);
  const ok=(p,c,ign)=>{if(!D[p][c])return false;const y=c/N|0,x=c%N;for(let q=0;q<N;q++){if(q===p)continue;const o=G.place[q];if(o<0)continue;if((o/N|0)===y||o%N===x)return false}for(const pr of X.pairs[p]){const o=G.place[pr.q];if(o>=0&&!pr.f(c,o))return false}return true};
@@ -1622,7 +1622,7 @@ function renderPeople(){
  const part=x=>{if(typeof x==='string')return esc(x);const h=x.room!=null?'room:'+x.room:x.weapon!=null?'w:'+x.weapon:x.obj?'obj:'+x.obj:x.row!=null?'row:'+x.row:x.col!=null?'col:'+x.col:'p:'+x.person;return `<span class="lk" data-h="${h}" tabindex="0">${esc(x.t)}</span>`};
  $('#people').innerHTML=[...Array(P.N).keys()].map(p=>{const cl=P.clues.filter(c=>c.p===p);const q2=h=>p?'<q>'+h+'</q>':h;
   const role=p===0?'':CAST[P.cast[p-1]].r,tr=(LG()==='id'||BOTH())&&p>0;
-  return `<div class="pc${p===0?' vic':''}" data-p="${p}" role="button" tabindex="0" aria-pressed="false"><div class="pt">${ptr(p)}</div><div><div class="nm">${esc(nm(p))}<span class="placed" hidden>${t('onMap')}</span></div><div class="tag">${p===0?t('victim'):t('suspect')+' · '+esc(role[LG()==='id'?1:0])}${BOTH()?' · '+(p===0?TX.id.victim:TX.id.suspect+' · '+esc(role[1])):''}</div>${cl.map(c=>`<p class="cl">${q2(clueParts(P,c,LG()==='id'?'bjn':'nl').map(part).join(''))}</p>${BOTH()?`<p class="cl cl2">${q2(clueParts(P,c,'bjn').map(part).join(''))}</p>`:''}${tr?`<p class="cl cl3" hidden>${q2(clueParts(P,c,'ix').map(part).join(''))}</p>`:''}`).join('')}${tr&&cl.length?`<button class="trb" data-tr aria-expanded="false">${LG()==='id'?'Banjar → Indonesia':'Banjar → Indonesisch'}</button>`:''}</div><button class="chk" data-u="${p}" aria-pressed="false" aria-label="${esc(t('checkA',nm(p)))}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></button></div>`}).join('');
+  return `<div class="pc${p===0?' vic':''}" data-p="${p}" role="button" tabindex="0" aria-pressed="false"><div class="pt">${ptr(p)}</div><div><div class="nm">${esc(nm(p))}<span class="placed" hidden>${t('onMap')}</span></div><div class="tag">${p===0?t('victim'):t('suspect')+' · '+esc(role[LG()==='id'?1:0])}${BOTH()?' · '+(p===0?TX.nl.victim:TX.nl.suspect+' · '+esc(role[0])):''}</div>${cl.map(c=>`<p class="cl">${q2(clueParts(P,c,LG()==='id'?'bjn':'nl').map(part).join(''))}</p>${BOTH()?`<p class="cl cl2">${q2(clueParts(P,c,'nl').map(part).join(''))}</p>`:''}${tr?`<p class="cl cl3" hidden>${q2(clueParts(P,c,'ix').map(part).join(''))}</p>`:''}`).join('')}${tr&&cl.length?`<button class="trb" data-tr aria-expanded="false">${LG()==='id'?'Banjar → Indonesia':'Banjar → Indonesisch'}</button>`:''}</div><button class="chk" data-u="${p}" aria-pressed="false" aria-label="${esc(t('checkA',nm(p)))}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></button></div>`}).join('');
 }
 let hlT=null;
 function highlight(h){const P=G.P,N=P.N;clearTimeout(hlT);const [k,v]=h.split(':');
@@ -1692,7 +1692,7 @@ $('#bHint').onclick=()=>{
 };
 function accuse(){
  const P=G.P;
- modal(`<h2>${t('accT')}</h2><p>${esc(t('accP',nm(0)))}</p>${sec(esc(ti('accP',personName(P,0,'id'))))}${G.meta.tut?(sayCoach('tutAcc'),'')+`<p style="background:var(--wine);color:#fff4df;border-radius:12px;padding:10px 14px">${t('tutAcc')}${BOTH()?`<span class="sec2" style="color:#ffd99a">${TX.id.tutAcc}</span>`:''}</p>`:''}<div class="sus">${[...Array(P.N).keys()].slice(1).map(p=>`<button data-p="${p}"><span class="pt">${ptr(p)}</span>${esc(nm(p))}</button>`).join('')}</div><p id="aMsg" style="color:var(--bad)" aria-live="polite"></p>`,d=>{
+ modal(`<h2>${t('accT')}</h2><p>${esc(t('accP',nm(0)))}</p>${sec(esc(ti('accP',personName(P,0,'id'))))}${G.meta.tut?(sayCoach('tutAcc'),'')+`<p style="background:var(--wine);color:#fff4df;border-radius:12px;padding:10px 14px">${t('tutAcc')}${BOTH()?`<span class="sec2" style="color:#ffd99a">${TX.nl.tutAcc}</span>`:''}</p>`:''}<div class="sus">${[...Array(P.N).keys()].slice(1).map(p=>`<button data-p="${p}"><span class="pt">${ptr(p)}</span>${esc(nm(p))}</button>`).join('')}</div><p id="aMsg" style="color:var(--bad)" aria-live="polite"></p>`,d=>{
   d.querySelector('.sus').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=+b.dataset.p;
    if(p===P.murderer){b.querySelector('.pt').innerHTML=ptr(p,'scared');b.classList.add('caught');if(G.meta.tut){setTimeout(()=>{closeM();snd('win');tutFinished()},700)}else setTimeout(accuseWeapon,900)}else{G.wrong++;snd('dun');if(S.scare&&Math.random()<.35)flicker();b.querySelector('.pt').innerHTML=ptr(p,'angry');b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');d.querySelector('#aMsg').textContent=t('alibi',nm(p))}}},true);
 }
@@ -1707,10 +1707,10 @@ function solvedNews(){
  if(G.meta.daily){const t=today();if(S.daily.last!==t){S.daily.streak=S.daily.last===yesterday()?S.daily.streak+1:1;S.daily.last=t}}
  save();recordSolve();
  const d=new Date(),R=Rof(P,LG()),M=nm(P.murderer),hi=Math.floor(Math.random()*3),GH=G.ghost;
- const head=GH?t('ghHead',M,GN(GH,LG())):t('heads',M,nm(0),R)[hi],headI=GH?ti('ghHead',M,GN(GH,'id')):ti('heads',personName(P,P.murderer,'id'),personName(P,0,'id'),roomName(P,P.room[P.sol[0]],'id'))[hi];
+ const head=GH?t('ghHead',M,GN(GH,LG())):t('heads',M,nm(0),R)[hi],headI=GH?ti('ghHead',M,GN(GH,'nl')):ti('heads',M,nm(0),Rof(P,'nl'))[hi];
  const Wn=P.weapons?WEAP[P.weapons[P.weapon].k]:null;
- let body=t('story',nm(0),R,M,fmt(G.time),G.hints)+(Wn?t('weaponLine',LG()==='id'?Wn.id:Wn.n):''),bodyI=ti('story',personName(P,0,'id'),roomName(P,P.room[P.sol[0]],'id'),personName(P,P.murderer,'id'),fmt(G.time),G.hints)+(Wn?ti('weaponLine',Wn.id):'');
- if(G.meta.weekly!=null){const ch=lg=>TX[lg].arcs[G.meta.weekly][3].replace('{V}',personName(P,0,lg)).replace('{M}',personName(P,P.murderer,lg)).replace('{R}',Rof(P,lg)).replace('{W}',lg==='id'?Wn.id:Wn.n);body=ch(LG())+' '+body;bodyI=ch('id')+' '+bodyI}
+ let body=t('story',nm(0),R,M,fmt(G.time),G.hints)+(Wn?t('weaponLine',LG()==='id'?Wn.id:Wn.n):''),bodyI=ti('story',nm(0),Rof(P,'nl'),M,fmt(G.time),G.hints)+(Wn?ti('weaponLine',Wn.n):'');
+ if(G.meta.weekly!=null){const ch=lg=>TX[lg].arcs[G.meta.weekly][3].replace('{V}',personName(P,0,lg)).replace('{M}',personName(P,P.murderer,lg)).replace('{R}',Rof(P,lg)).replace('{W}',lg==='id'?Wn.id:Wn.n);body=ch(LG())+' '+body;bodyI=ch('nl')+' '+bodyI}
  const st0=G.meta.story;const nxt=st0!=null&&st0<STORIES.length-1?st0+1:null;
  modal(`<div class="paper"><div class="mast">${t('paper')}</div><div class="dt"><span>${d.getDate()} ${t('months')[d.getMonth()]} ${d.getFullYear()}</span><span>${t('extra')}</span></div><span class="stamp">${t('stamp')}</span><h3>${esc(head)}</h3>${BOTH()?`<p style="font-style:italic;margin:-4px 0 10px">${esc(headI)}</p>`:''}<div class="pics"><span class="pt">${GH?ghostSvg(GH):ptr(P.murderer,'scared')}</span><p>${esc(body)}${BOTH()?`<span style="display:block;font-style:italic;margin-top:6px">${esc(bodyI)}</span>`:''}</p></div></div>${G.meta.story!=null?diaryCard(G.meta.story):''}<div class="bigstars" aria-label="${t('starsA',st)}">${starStr(st)}</div><div class="acts"><button class="btn" id="nHome">${t('toHome')}</button>${nxt!=null?`<button class="btn pri" id="nNext" data-f>${t('nextStory')}</button>`:`<button class="btn pri" id="nNew" data-f>${t('newOf',t('levels')[G.l])}</button>`}</div>`,dd=>{
   dd.querySelector('#nHome').onclick=()=>{closeM();goHome()};
@@ -1764,9 +1764,9 @@ function tutEnter(i){G.tstep=i;const st=TSTEP[i];if(!st)return;if(st.sel!=null)G
 function tutShow(warn,speakOnly){
  const i=G.tstep,st=TSTEP[i],c=$('#coach');c.hidden=false;
  const txt=warn?t('tutW')[i]||t('tutWait'):t('tut')[i];
- if(S.voice&&HAS_TTS){const a=txt,b=warn?TX.id.tutW[i]||TX.id.tutWait:TX.id.tut[i];say(BOTH()?[['nl',a],['id',b]]:[[LG(),a]])}
+ if(S.voice&&HAS_TTS){const a=txt,b=warn?TX.nl.tutW[i]||TX.nl.tutWait:TX.nl.tut[i];say(BOTH()?[['id',a],['nl',b]]:[[LG(),a]])}
  if(speakOnly)return;voiceBtn($('#coachVoice'));
- $('#coachT').textContent=txt;$('#coachT2').textContent=BOTH()?(warn?TX.id.tutW[i]||TX.id.tutWait:TX.id.tut[i]):'';
+ $('#coachT').textContent=txt;$('#coachT2').textContent=BOTH()?(warn?TX.nl.tutW[i]||TX.nl.tutWait:TX.nl.tut[i]):'';
  c.classList.toggle('warn',!!warn);
  $('#coachNext').hidden=st.need!=='next';$('#coachNext').textContent=t('tutNext');$('#coachStop').textContent=t('tutStop');
  cells.forEach((el,k)=>el.classList.toggle('thl',(st.hl||[]).includes(k)));
@@ -1784,7 +1784,7 @@ $('#coachNext').onclick=()=>{if(G&&G.meta.tut)tutEnter(G.tstep+1)};
 $('#coachStop').onclick=()=>{hush();$('#coach').hidden=true;goHome()};
 function tutFinished(){
  S.tutDone=1;save();sayCoach('tutDoneP');unlock('tutor');
- modal(`<h2>${t('tutDoneT')}</h2><div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none">${portrait('nini','#3a2a4a')}</div><p>${t('tutDoneP')}${sec(TX.id.tutDoneP)}</p></div><div class="bigstars">★★★</div><div class="acts"><button class="btn" id="tH">${t('toHome')}</button><button class="btn" id="tR">${t('tutReal')}</button><button class="btn pri" id="tT" data-f>${t('tutTricks')}</button></div>`,d=>{
+ modal(`<h2>${t('tutDoneT')}</h2><div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none">${portrait('nini','#3a2a4a')}</div><p>${t('tutDoneP')}${sec(TX.nl.tutDoneP)}</p></div><div class="bigstars">★★★</div><div class="acts"><button class="btn" id="tH">${t('toHome')}</button><button class="btn" id="tR">${t('tutReal')}</button><button class="btn pri" id="tT" data-f>${t('tutTricks')}</button></div>`,d=>{
   d.querySelector('#tH').onclick=()=>{closeM();goHome()};
   d.querySelector('#tR').onclick=()=>{closeM();startCase(0,10000+Math.floor(Math.random()*89999))};
   d.querySelector('#tT').onclick=()=>{closeM();openGuide('g-tricks')};
@@ -1837,7 +1837,7 @@ function openGuide(anchor){
 }
 function renderGuide(){
  const card=(d,h,p,hi,pi)=>`<article class="gcard">${d?`<div class="gfig">${d}</div>`:''}<div><h3>${h}</h3>${BOTH()?`<span class="sec2" style="font-style:normal;font-weight:700">${hi}</span>`:''}<p>${p}</p>${sec(pi)}</div></article>`;
- const L=TX[LG()],I=TX.id,nav=L.gNav,ids=['g-rules','g-clues','g-ctl','g-tricks','g-video'];
+ const L=TX[LG()],I=TX.nl,nav=L.gNav,ids=['g-rules','g-clues','g-ctl','g-tricks','g-video'];
  $('#gTitle').textContent=t('guideB');
  $('#gBody').innerHTML=`<p class="gintro">${t('gIntro')}${sec(I.gIntro)}</p><div class="row3"><button class="btn pri" id="gTut">${t('tutB')}</button>${ids.map((id,i)=>`<a class="btn" href="#${id}" data-go="${id}">${nav[i]}</a>`).join('')}</div>
  <section id="g-rules"><h2>${nav[0]}</h2><div class="ggrid">${L.gRules.map((r,i)=>card(GD.rules[i](),r[0],r[1],I.gRules[i][0],I.gRules[i][1])).join('')}</div></section>
@@ -1874,7 +1874,7 @@ function say(list,onend){
  next();
 }
 function hush(){sayTok++;if(HAS_TTS)try{speechSynthesis.cancel()}catch(e){}}
-function sayCoach(key,i){if(!S.voice||!HAS_TTS)return;const a=i!=null?TX[LG()][key][i]:TX[LG()][key],b=i!=null?TX.id[key][i]:TX.id[key];say(BOTH()?[['nl',a],['id',b]]:[[LG(),a]])}
+function sayCoach(key,i){if(!S.voice||!HAS_TTS)return;const a=i!=null?TX[LG()][key][i]:TX[LG()][key],b=i!=null?TX.nl[key][i]:TX.nl[key];say(BOTH()?[['id',a],['nl',b]]:[[LG(),a]])}
 if(HAS_TTS)try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>speechSynthesis.getVoices())}catch(e){}
 const VICO='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14"/></svg>';
 function voiceBtn(el){el.hidden=!HAS_TTS;el.innerHTML=VICO+'<span>'+(S.voice?t('voiceOn'):t('voiceOff'))+'</span>';el.setAttribute('aria-pressed',!!S.voice)}
@@ -1901,7 +1901,7 @@ function toast(html){TQ.push(html);if(!tBusy)nextToast()}
 function nextToast(){const html=TQ.shift();if(!html){tBusy=false;return}tBusy=true;let box=$('#toasts');if(!box){box=document.createElement('div');box.id='toasts';box.setAttribute('aria-live','polite');document.body.appendChild(box)}
  const el=document.createElement('div');el.className='toast';el.innerHTML=html;box.appendChild(el);setTimeout(()=>el.classList.add('out'),2600);setTimeout(()=>{el.remove();nextToast()},3100)}
 function unlock(k){if(S.ach[k])return;S.ach[k]=today();save();const a=ACH.find(x=>x.k===k);if(!a)return;
- setTimeout(()=>{snd('hint');toast(`<span class="tb">${badgeSvg(a.g,1)}</span><span><small>${t('achNew')}</small><b>${esc(achName(a))}</b>${BOTH()?`<small class="sec2">${esc(a.id[0])}</small>`:''}</span>`)},2600)}
+ setTimeout(()=>{snd('hint');toast(`<span class="tb">${badgeSvg(a.g,1)}</span><span><small>${t('achNew')}</small><b>${esc(achName(a))}</b>${BOTH()?`<small class="sec2">${esc(a.nl[0])}</small>`:''}</span>`)},2600)}
 function recordSolve(){const m=G.meta;if(m.tut)return;const h=new Date().getHours();
  S.hist.push({l:G.l,t:G.time,h:G.hints,d:today()});if(S.hist.length>500)S.hist.shift();save();
  const n=Object.keys(S.done).length;
@@ -1909,10 +1909,10 @@ function recordSolve(){const m=G.meta;if(m.tut)return;const h=new Date().getHour
  if(G.l===0&&G.time<=60)unlock('fast');if(G.l===2&&G.time<=240)unlock('fast2');if(G.l===3)unlock('master');if(G.l===4)unlock('liar');if(G.l===5)unlock('week');
  if(S.daily.last===today()&&S.daily.streak>=3)unlock('streak3');if(S.daily.last===today()&&S.daily.streak>=7)unlock('streak7');
  if(n>=10)unlock('ten');if(n>=50)unlock('fifty');if(STORIES.every(c=>S.done[(c.l+1)+'-'+c.s]))unlock('story');
- if(S.lang==='id')unlock('polyglot');if(h<5)unlock('night');
+ if(LG()==='id')unlock('polyglot');if(h<5)unlock('night');
  if(m.story!=null)setTimeout(()=>toast(`<span class="tb">${badgeSvg('feather',1)}</span><span><small>${t('diaryNew')}</small><b>${esc(stT(m.story))}</b></span>`),400);
 }
-function diaryCard(i){return `<div class="diary"><b>${t('diaryT')} · ${i+1}/12</b><p>${esc(DIARY[LG()][i])}</p>${BOTH()?`<p class="sec2">${esc(DIARY.id[i])}</p>`:''}</div>`}
+function diaryCard(i){return `<div class="diary"><b>${t('diaryT')} · ${i+1}/12</b><p>${esc(DIARY[LG()][i])}</p>${BOTH()?`<p class="sec2">${esc(DIARY.nl[i])}</p>`:''}</div>`}
 
 /* ---------- dossier-scherm ---------- */
 let chartL=0;
@@ -1927,11 +1927,11 @@ function renderDossier(){
  $('#dBody').innerHTML=`
  <div class="rank"><div style="width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid #fff4df;flex:none">${portrait('nini','#3a2a4a')}</div><div><span>${t('rank')}</span><b>${t('ranks')[ri]}</b><span>${t('dosLine',n,stars,nx)}</span></div></div>
  <div class="kpis"><div><b>${n}</b><span>${t('solvedC','').trim()}</span></div><div><b>${fmt(tot)}</b><span>${LG()==='id'?'total waktu':'totale speurtijd'}</span></div><div><b>${st}</b><span>${t('streak',st).replace(/^\d+\s*/,'')}</span></div><div><b>${got}/${ACH.length}</b><span>${t('achT').toLowerCase()}</span></div></div>
- <section><h2>${t('achT')} <small>${t('achCount',got,ACH.length)}</small></h2><div class="vitrine">${ACH.map(a=>{const on=!!S.ach[a.k];return `<div class="badge${on?' on':''}" title="${esc(achDesc(a))}"><span class="bi">${badgeSvg(a.g,on)}</span><b>${esc(achName(a))}</b><small>${esc(achDesc(a))}</small>${BOTH()?`<small class="sec2">${esc(a.id[0])}</small>`:''}</div>`}).join('')}</div></section>
+ <section><h2>${t('achT')} <small>${t('achCount',got,ACH.length)}</small></h2><div class="vitrine">${ACH.map(a=>{const on=!!S.ach[a.k];return `<div class="badge${on?' on':''}" title="${esc(achDesc(a))}"><span class="bi">${badgeSvg(a.g,on)}</span><b>${esc(achName(a))}</b><small>${esc(achDesc(a))}</small>${BOTH()?`<small class="sec2">${esc(a.nl[0])}</small>`:''}</div>`}).join('')}</div></section>
  <section><h2>${t('statsT')}</h2><table class="stt"><thead><tr><th></th><th class="num">#</th><th class="num">${t('avg')}</th><th class="num">${t('best')}</th></tr></thead><tbody>${rows}</tbody></table>
   <p class="mut">${t('played',S.hist.length,fmt(tot))} · ${t('hintAvg',hAvg)}</p>
   <div class="chips">${LEVELS.map((L,l)=>`<button class="chip" data-cl="${l}" aria-pressed="${l===chartL}">${t('levels')[l]}</button>`).join('')}</div><div id="chart"></div></section>
- <section><h2>${t('diaryT')}</h2><p class="mut">${t('diaryP')}</p><div class="pages">${STORIES.map((c,i)=>{const on=!!S.done[(c.l+1)+'-'+c.s];return `<article class="page${on?'':' lock'}"><b>${i+1}. ${esc(stT(i))}</b><p>${on?esc(DIARY[LG()][i]):t('diaryLock')}</p>${on&&BOTH()?`<p class="sec2">${esc(DIARY.id[i])}</p>`:''}</article>`}).join('')}</div></section>
+ <section><h2>${t('diaryT')}</h2><p class="mut">${t('diaryP')}</p><div class="pages">${STORIES.map((c,i)=>{const on=!!S.done[(c.l+1)+'-'+c.s];return `<article class="page${on?'':' lock'}"><b>${i+1}. ${esc(stT(i))}</b><p>${on?esc(DIARY[LG()][i]):t('diaryLock')}</p>${on&&BOTH()?`<p class="sec2">${esc(DIARY.nl[i])}</p>`:''}</article>`}).join('')}</div></section>
  <p class="mut">${t('dosNote')}</p><div><button class="btn danger" id="dReset">${t('rsB')}</button></div>`;
  $('#dReset').onclick=openReset;
  drawChart();
@@ -1959,7 +1959,7 @@ function renderVocab(){
  $('#vBody').innerHTML=`<p class="gintro">${t('vocP')}</p>
  <div class="vtools"><input class="inp" id="vSearch" type="search" placeholder="${t('vocSearch')}" autocomplete="off"><div class="mrow" role="group"><button data-h="none" aria-pressed="${vocHide==='none'}">${t('vocShow')}</button><button data-h="nl" aria-pressed="${vocHide==='nl'}">${t('vocHideNL')}</button><button data-h="id" aria-pressed="${vocHide==='id'}">${t('vocHideID')}</button></div></div>
  <div class="chips">${sec.map((s,i)=>`<a class="chip" href="#v-${i}" data-go="v-${i}">${s}</a>`).join('')}</div>
- ${D.map((rows,i)=>`<section id="v-${i}"><h2>${sec[i]}${BOTH()?` <small class="sec2" style="display:inline">${TX.id.vocSec[i]}</small>`:''}</h2><table class="voc"><thead><tr><th>Nederlands</th><th>Bahasa Indonesia</th></tr></thead><tbody>${rows.map(([a,b])=>`<tr data-q="${esc((a+' '+b).toLowerCase())}">${cell('nl',a)}${cell('id',b)}</tr>`).join('')}</tbody></table></section>`).join('')}`;
+ ${D.map((rows,i)=>`<section id="v-${i}"><h2>${sec[i]}${BOTH()?` <small class="sec2" style="display:inline">${TX.nl.vocSec[i]}</small>`:''}</h2><table class="voc"><thead><tr><th>Nederlands</th><th>Bahasa Indonesia</th></tr></thead><tbody>${rows.map(([a,b])=>`<tr data-q="${esc((a+' '+b).toLowerCase())}">${cell('nl',a)}${cell('id',b)}</tr>`).join('')}</tbody></table></section>`).join('')}`;
  const B=$('#vBody');
  B.querySelector('.mrow').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;vocHide=b.dataset.h;renderVocab()};
  B.onclick=e=>{const s=e.target.closest('.spk');if(s){say([[s.dataset.lg,s.dataset.say]]);return}const r=e.target.closest('.reveal');if(r){const sp=document.createElement('span');sp.textContent=r.dataset.txt;sp.className='shown';r.replaceWith(sp)}
@@ -2040,10 +2040,10 @@ function maybePeek(){if(!S.scare||!G||G.meta.tut||G.peeked||G.solved||G.time<40|
  const el=document.createElement('div');el.className='peek';el.innerHTML=ghostSvg(k);f.appendChild(el);snd('whisper');
  setTimeout(()=>{el.remove();msg(t('peek'))},1300)}
 function reveal(){
- const P=G.P,k=ghostOf(P);G.ghost=k;const M=nm(P.murderer),Mi=personName(P,P.murderer,'id');
- if(!k){snd('heart');modal(`<h2>${t('humanT')}</h2><div class="ghrow"><span class="pt">${ptr(P.murderer,'scared')}</span><p>${esc(t('human',M))}${sec(esc(TX.id.human(Mi)))}</p></div><div class="acts"><button class="btn pri" id="ghGo" data-f>${t('ghGo')}</button></div>`,d=>{d.querySelector('#ghGo').onclick=solvedNews},true);return}
+ const P=G.P,k=ghostOf(P);G.ghost=k;const M=nm(P.murderer),Mi=M;
+ if(!k){snd('heart');modal(`<h2>${t('humanT')}</h2><div class="ghrow"><span class="pt">${ptr(P.murderer,'scared')}</span><p>${esc(t('human',M))}${sec(esc(TX.nl.human(Mi)))}</p></div><div class="acts"><button class="btn pri" id="ghGo" data-f>${t('ghGo')}</button></div>`,d=>{d.querySelector('#ghGo').onclick=solvedNews},true);return}
  const show=()=>{snd('laugh');const B=GHB[k];
-  modal(`<div class="ghost"><div class="gimg">${ghostSvg(k)}</div><h2>${t('ghT')}</h2><p>${esc(GHT[LG()][k](M))}</p>${sec(esc(GHT.id[k](Mi)))}<p class="bjn"><q>${esc(B[0])}</q><button class="trb" data-gtr aria-expanded="false">${LG()==='id'?'Banjar → Indonesia':'Banjar → Nederlands'}</button></p><p class="cl3" hidden>${esc(LG()==='id'?B[1]:B[2])}${BOTH()?' · '+esc(B[1]):''}</p><div class="acts"><button class="btn pri" id="ghGo" data-f>${t('ghGo')}</button></div></div>`,d=>{
+  modal(`<div class="ghost"><div class="gimg">${ghostSvg(k)}</div><h2>${t('ghT')}</h2><p>${esc(GHT[LG()][k](M))}</p>${sec(esc(GHT.nl[k](Mi)))}<p class="bjn"><q>${esc(B[0])}</q><button class="trb" data-gtr aria-expanded="false">${LG()==='id'?'Banjar → Indonesia':'Banjar → Nederlands'}</button></p><p class="cl3" hidden>${esc(LG()==='id'?B[1]:B[2])}${BOTH()?' · '+esc(B[2]):''}</p><div class="acts"><button class="btn pri" id="ghGo" data-f>${t('ghGo')}</button></div></div>`,d=>{
    d.querySelector('#ghGo').onclick=solvedNews;const tb=d.querySelector('[data-gtr]');tb.onclick=()=>{const on=tb.getAttribute('aria-expanded')!=='true';tb.setAttribute('aria-expanded',on);d.querySelector('.cl3').hidden=!on}},true)};
  setTimeout(()=>jumpscare(k,show),S.scare?500:0);
 }
@@ -2054,11 +2054,11 @@ function modeBtns(){return ['auto','light','dark'].map(m=>`<button data-mode="${
 function applyMode(){const R=document.documentElement;if(S.mode==='auto')delete R.dataset.mode;else R.dataset.mode=S.mode;$('#modeSeg').innerHTML=modeBtns();$('#modeSeg').setAttribute('aria-label',t('modeT'));document.querySelectorAll('.mrow').forEach(el=>el.innerHTML=modeBtns())}
 function setMode2(m){S.mode=m;save();applyMode()}
 document.addEventListener('click',e=>{const b=e.target.closest('#modeSeg [data-mode],.mrow [data-mode]');if(b)setMode2(b.dataset.mode)});
-const LBL={nl:'NL',id:'ID',both:'NL+ID'};
+const LBL={nl:'NL',id:'ID',both:'ID+NL'};
 function applyLang(){
  const R=document.documentElement;R.dataset.lang=S.lang;R.lang=LG();
  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t(el.dataset.i)});
- document.querySelectorAll('[data-i2]').forEach(el=>{el.textContent=TX.id[el.dataset.i2]});
+ document.querySelectorAll('[data-i2]').forEach(el=>{el.textContent=TX.nl[el.dataset.i2]});
  document.querySelectorAll('.langseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
  $('#bLang').textContent=LBL[S.lang];$('#bBack').setAttribute('aria-label',t('back'));$('#bSnd').setAttribute('aria-label',t('sound'));$('#tray').setAttribute('aria-label',t('pickP'));
  if(G&&!$('#game').hidden){setTitles();buildBoard();renderPeople();render();if(G.meta.tut&&!$('#coach').hidden)tutShow()}
@@ -2069,7 +2069,7 @@ function applyLang(){
 }
 function setLang(l){if(window.NLONLY)l='nl';S.lang=l;save();applyLang()}
 document.querySelector('.langseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.lang)});
-$('#bLang').onclick=()=>{setLang(S.lang==='nl'?'id':S.lang==='id'?'both':'nl');msg(S.lang==='id'?'Bahasa: Indonesia + Banjar':S.lang==='both'?'Taal: Nederlands + Indonesisch + Banjar':'Taal: Nederlands')};
+$('#bLang').onclick=()=>{setLang(S.lang==='id'?'nl':S.lang==='nl'?'both':'id');msg(S.lang==='id'?'Bahasa: Indonesia + Banjar':S.lang==='both'?'Bahasa: Indonesia + Banjar, dengan bahasa Belanda':'Taal: Nederlands')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
 applyLang();
 }

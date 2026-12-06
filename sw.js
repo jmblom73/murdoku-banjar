@@ -1,5 +1,5 @@
 // offline: alles wordt na het eerste bezoek bewaard
-const P='kuyang-lanting-',V=P+'v1';
+const P='kuyang-lanting-',V=P+'v2';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
 const LATER=["tutorial-nl.mp4", "tutorial-id.mp4"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>c.addAll(LATER).catch(()=>{}))));self.skipWaiting()});
