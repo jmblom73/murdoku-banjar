@@ -168,6 +168,12 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:30px 16px 40px}
    <div><h3><span data-i="daily"></span><span data-i2="daily" class="sec2"></span></h3><p id="dTxt"></p></div>
    <div class="dBtns"><button class="btn pri" id="bDaily">Onderzoeken</button><button class="btn" id="bPast">Gemiste nachten</button></div>
   </section>
+  <section class="daily xmas" id="xmasCard" hidden aria-label="Malam Tahun Baru">
+   <div class="fw" id="xFw"></div>
+   <div class="ic"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><g stroke="#ffcf5a" stroke-width="2" stroke-linecap="round"><path d="M24 20V9M24 20l8-8M24 20h11M24 20l-8-8M24 20H13M24 20l7 7M24 20l-7 7"/></g><circle cx="24" cy="20" r="2.4" fill="#fff4df"/><circle cx="36" cy="34" r="1.6" fill="#e0453a"/><circle cx="11" cy="31" r="1.4" fill="#ffcf5a"/><path d="M4 44q10-5 20 0t20 0" stroke="#3a6a8a" stroke-width="2.4" fill="none"/></svg></div>
+   <div><h3 id="xT"></h3><p id="xP"></p></div>
+   <button class="btn pri" id="bXmas"></button>
+  </section>
   <section class="daily week" aria-label="Zaak van de week">
    <div class="ic" id="wkIc"></div>
    <div><h3 id="wkT"></h3><p id="wkP"></p></div>
@@ -270,7 +276,7 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:30px 16px 40px}
 .segrow{display:flex;flex-wrap:wrap;gap:10px}
 .modeseg button{display:inline-flex;align-items:center;gap:6px}
 .mrow{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden;width:max-content;max-width:100%}.mrow button{min-height:44px;padding:8px 12px;border:0;background:none;font-weight:600;display:inline-flex;align-items:center;gap:6px}.mrow button[aria-pressed=true]{background:var(--acc);color:#fff}
-.daily.week{margin-top:14px}.daily.week .ic{background:#2a1424;color:#c9973f}
+.daily[hidden]{display:none}.daily.xmas{margin-top:14px;overflow:hidden;background:linear-gradient(135deg,var(--panel) 50%,rgba(120,20,30,.28))}.daily.xmas .ic{background:#12060c;color:#ffcf5a}.daily.xmas>*:not(.fw){position:relative}.fw{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}.fw.fix{position:fixed;z-index:4}.fw i{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:50%;border:2px dotted var(--c);box-shadow:0 0 12px var(--c);opacity:0;animation:fwb var(--d) ease-out infinite}@keyframes fwb{0%{transform:scale(.05);opacity:0}8%{opacity:1}60%{opacity:.6}100%{transform:scale(1);opacity:0}}.redl{position:fixed;z-index:58;top:18%;left:-40px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#ffb0a0,#e0201a 45%,rgba(200,0,0,0) 72%);box-shadow:0 0 30px 10px rgba(220,30,20,.45);pointer-events:none;animation:redl 5.5s ease-in-out forwards}@keyframes redl{0%{transform:translate(0,0)}30%{transform:translate(35vw,6vh)}60%{transform:translate(65vw,-2vh)}100%{transform:translate(calc(100vw + 80px),10vh)}}.daily.week{margin-top:14px}.daily.week .ic{background:#2a1424;color:#c9973f}
 .liarbar{background:var(--bad);color:#fff;font-weight:700;border-radius:14px;padding:10px 14px}
 .cell.ax::after{content:"";position:absolute;inset:30%;z-index:5;background:linear-gradient(45deg,transparent 44%,rgba(60,20,40,.38) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,rgba(60,20,40,.38) 44% 56%,transparent 56%)}
 .tok.err{border-color:var(--bad);box-shadow:0 0 0 4px var(--bad)}.tok.err::after{content:"!";position:absolute;right:6%;top:4%;width:30%;height:30%;border-radius:50%;background:var(--bad);color:#fff;font:800 12px/1 Figtree,sans-serif;display:grid;place-items:center}
@@ -1308,9 +1314,11 @@ const ACH=[
  {k:'fifty',g:'stack',nl:['Vijftig dossiers','Los 50 zaken op'],id:['Lima puluh berkas','Pecahkan 50 kasus']},
  {k:'story',g:'feather',nl:['Het geheim van de kuyang','Los alle 12 verhaalzaken op'],id:['Rahasia kuyang','Pecahkan ke-12 kasus cerita']},
  {k:'polyglot',g:'talk',nl:['Bisa bahasa Banjar','Los een zaak op in het Indonesisch en Banjar'],id:['Bisa bahasa Banjar','Pecahkan kasus dalam bahasa Indonesia dan Banjar']},
+ {k:'xmas',g:'spark',nl:['Oudejaarsspeurder','Los de zaak van oudejaarsnacht op'],id:['Detektif tahun baru','Pecahkan kasus Malam Tahun Baru']},
  {k:'night',g:'moon',nl:['Uur van de kuyang','Los een zaak op tussen middernacht en 5 uur'],id:['Jam kuyang terbang','Pecahkan kasus antara tengah malam dan jam 5']}
 ];
 const GLYPH={
+ spark:'<g stroke="#fff4df" stroke-width="2.2" stroke-linecap="round"><path d="M12 12V3M12 12l6-6M12 12h9M12 12l6 6M12 12v9M12 12l-6 6M12 12H3M12 12L6 6"/></g><circle cx="12" cy="12" r="2.2" fill="#c9973f"/>',
  mag:'<circle cx="10" cy="10" r="6" fill="none" stroke="#fff4df" stroke-width="2.6"/><path d="M14.5 14.5L20 20" stroke="#fff4df" stroke-width="3" stroke-linecap="round"/>',
  owl:'<path d="M5 8q7-6 14 0v8q-7 6-14 0z" fill="#fff4df"/><circle cx="9.5" cy="11" r="2.2" fill="#6e1f3f"/><circle cx="14.5" cy="11" r="2.2" fill="#6e1f3f"/><path d="M11 14l1 2 1-2z" fill="#c9973f"/>',
  eye:'<path d="M2 12q10-10 20 0q-10 10-20 0z" fill="#fff4df"/><circle cx="12" cy="12" r="3.4" fill="#6e1f3f"/>',
@@ -1547,6 +1555,39 @@ function dailySolved(){const m=G.meta,T=today();if((m.date||T)!==T)return;const 
  else S.daily.streak=1;
  S.daily.last=T;if(saved)setTimeout(()=>toast(esc(t('dSaved'))),900)}
 function dayStars(D){return DLV.map(l=>S.done[(l+1)+'-'+D]?[l,S.done[(l+1)+'-'+D].st]:null).filter(Boolean)}
+Object.assign(TX.nl,{
+ xmasT:'Feestzaak',xmasSub:'Kies je niveau · een verhaal in drie hoofdstukken · tot en met 6 januari',xmasGo:'Openen',
+ xmasPick:'Oudejaarsnacht: kies je niveau',xmasPickP:'Op elk niveau speel je hetzelfde verhaal met een eigen puzzel. Iedereen krijgt dezelfde zaken. En vannacht is de dader altijd een spook.',xmasNext:'Volgend niveau van de feestnacht',
+ xmas:['Oudejaarsnacht',
+  'Hoofdstuk 1. Oudejaarsnacht in Lanting. De hele kampung staat aan de Martapura: geroosterde maïs, papieren toeters, vuurwerk boven de rivier. Precies als het aftellen bij nul is, zakt {V} in elkaar, midden in de menigte. Niemand hoorde een gil. Begin met de plattegrond.',
+  'Hoofdstuk 2. Het laatste vuurwerk is gedoofd. Toch hangt er nog één rood licht aan de hemel. Het zweeft laag en zonder geluid over de daken. Dat is geen vuurwerk. Blijf de verklaringen naast elkaar leggen.',
+  'Hoofdstuk 3. Bij de eerste oproep tot het ochtendgebed van het nieuwe jaar was het duidelijk: {M}, met {W}, {R}.',
+  'Hoofdstuk 3. Bij de eerste oproep tot het ochtendgebed van het nieuwe jaar was het duidelijk: {M} was als enige met {V} alleen, {R}.'],
+ xmasB:'Gelukkig nieuwjaar… hihihi… Ik ga nooit meer weg.'
+});
+Object.assign(TX.id,{
+ xmasT:'Kasus spesial',xmasSub:'Pilih tingkat Anda · cerita dalam tiga bab · sampai 6 Januari',xmasGo:'Buka',
+ xmasPick:'Malam Tahun Baru: pilih tingkat',xmasPickP:'Di setiap tingkat Anda memainkan cerita yang sama dengan teka-teki tersendiri. Semua orang mendapat kasus yang sama. Dan malam ini pelakunya selalu hantu.',xmasNext:'Tingkat berikutnya malam ini',
+ xmas:['Malam Tahun Baru',
+  'Bab 1. Malam Tahun Baru di Lanting. Seluruh kampung berkumpul di tepi Martapura: jagung bakar, terompet kertas, kembang api di atas sungai. Tepat saat hitungan mundur sampai nol, {V} roboh di tengah keramaian. Tidak ada yang mendengar jeritan. Mulailah dengan denahnya.',
+  'Bab 2. Kembang api terakhir sudah padam. Tetapi masih ada satu cahaya merah di langit. Cahaya itu melayang rendah di atas atap-atap, tanpa suara. Itu bukan kembang api. Terus bandingkan keterangan-keterangannya.',
+  'Bab 3. Saat azan Subuh pertama di tahun yang baru, semuanya jelas: {M}, dengan {W}, di {R}.',
+  'Bab 3. Saat azan Subuh pertama di tahun yang baru, semuanya jelas: hanya {M} yang berduaan dengan {V} di {R}.'],
+ xmasB:'Selamat tahun baru… hihihi… Saya tidak akan pernah pergi.'
+});
+const XB='Hihihi… salamat tahun baru, lah. Ulun kada suah tulak lagi.';
+const XLV=[0,1,2,3],XV='Pambakal Usman';
+const xmasOn=()=>{const d=new Date();return d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6)};
+const xSeed=()=>{const d=new Date();return (d.getMonth()===0?d.getFullYear()-1:d.getFullYear())*100+31};
+const hasArc=m=>!!m&&(m.weekly!=null||!!m.xmas),arcTx=(lg,m)=>m.xmas?TX[lg].xmas:TX[lg].arcs[m.weekly];
+const FWC=['#ffcf5a','#e0453a','#7fd1ff','#c98bff','#9cff8a','#fff4df'];
+const bursts=(n,big)=>Array.from({length:n},(_,i)=>{const z=(big?90:40)+Math.random()*(big?110:50);return `<i style="left:${(5+Math.random()*90).toFixed(1)}%;top:${(8+Math.random()*(big?45:80)).toFixed(1)}%;--z:${z|0}px;--c:${FWC[i%FWC.length]};--d:${(2.6+Math.random()*2.4).toFixed(1)}s;animation-delay:-${(Math.random()*5).toFixed(1)}s"></i>`}).join('');
+function fwFx(on){let s=document.getElementById('gFw');if(!on){if(s)s.remove();return}if(s)return;s=document.createElement('div');s.id='gFw';s.className='fw fix';s.setAttribute('aria-hidden','true');s.style.opacity='.55';s.innerHTML=bursts(7,1);document.body.appendChild(s)}
+function redLight(){if(!S.scare)return;const e=document.createElement('div');e.className='redl';e.setAttribute('aria-hidden','true');document.body.appendChild(e);setTimeout(()=>e.remove(),5800)}
+function ghostX(P){const g=CAST[P.cast[P.murderer-1]].g;if(g==='f')return 'kuyang';const r=rngOf(P.seed*7+P.level*31+3);return r()<.5?'pocong':'buaya'}
+function pickXmas(){
+ modal(`<h2>${t('xmasPick')}${t2('xmasPick')}</h2><p>${t('xmasPickP')}${sec(TX.nl.xmasPickP)}</p><div class="plist">${XLV.map(l=>{const dn=S.done[(l+1)+'-'+xSeed()],N=LEVELS[l].n;return `<button data-xl="${l}"><span><b>${t('levels')[l]}</b>${sec(TX.nl.levels[l])}<small>${N}×${N} · ${t('suspectsN',N-1)}</small></span>${dn?`<span class="stars">${starStr(dn.st)}</span>`:''}</button>`}).join('')}</div><div class="acts"><button class="btn" data-x>${t('cancel')}</button></div>`,d=>{bindClose(d);
+  d.querySelectorAll('[data-xl]').forEach(b=>b.onclick=()=>{closeM();startCase(+b.dataset.xl,xSeed(),{xmas:1})})})}
 function pickDay(D){const isT=D===today();
  modal(`<h2>${isT?t('dPick'):t('dPickOld',dlabel(D))}</h2><p>${t('dPickP')}${sec(TX.nl.dPickP)}</p><div class="plist">${DLV.map(l=>{const dn=S.done[(l+1)+'-'+D],N=LEVELS[l].n;return `<button data-pl="${l}"><span><b>${t('levels')[l]}</b>${sec(TX.id.levels[l])}<small>${N}×${N} · ${t('suspectsN',N-1)}</small></span>${dn?`<span class="stars">${starStr(dn.st)}</span>`:''}</button>`}).join('')}</div><div class="acts">${isT?`<button class="btn" id="pPast">${t('dPast')}</button>`:''}<button class="btn" data-x>${t('cancel')}</button></div>`,d=>{bindClose(d);
   d.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{closeM();startCase(+b.dataset.pl,D,{daily:1,date:D})});
@@ -1569,12 +1610,13 @@ function renderHome(){
  $('#levels').innerHTML=LEVELS.slice(0,5).map((L,l)=>{const n=levelDone(l);return `<button class="lvl" data-l="${l}"><div class="top">${miniMap(l)}<div><h3>${t('levels')[l]}</h3>${sec(TX.nl.levels[l])}<div class="meta">${L.n}×${L.n} · ${t('suspectsN',L.n-1)}</div><div class="meta">${t('solvedN',n)}</div>${L.liar?`<div class="meta" style="color:var(--bad);font-weight:700">${t('liarCard')}</div>`:''}</div></div><div class="bar"><i style="width:${Math.min(100,n*10)}%"></i></div><span class="meta">${t('tapNew')}</span></button>`}).join('');
  $('#cases').innerHTML=STORIES.map((c,i)=>{const dn=S.done[(c.l+1)+'-'+c.s];return `<button class="case ${dn?'done':''}" data-i="${i}"><span class="no">${i+1}</span><span><b>${esc(stT(i))}</b>${sec(esc(STX.nl[i][0]))}<span>${t('levels')[c.l]}${dn?` · <span class="stars">${starStr(dn.st)}</span> · ${fmt(dn.t)}`:''}</span></span></button>`}).join('');
  {const[y,w]=isoWeek(),ws=weekSeed(),dn=S.done['6-'+ws],arc=w%4;$('#wkT').innerHTML=esc(t('weekly')+': '+t('arcs')[arc][0])+sec(esc(TX.nl.weekly+': '+TX.nl.arcs[arc][0]));$('#wkP').innerHTML=esc(t('weekSub',w))+(dn?` · <span class="stars">${starStr(dn.st)}</span>`:'');$('#wkIc').innerHTML=`<span><b>${w}</b><small>${LG()==='id'?'minggu':'week'}</small></span>`;$('#bWeek').textContent=t('weekGo')}
+ {const on=xmasOn();$('#xmasCard').hidden=!on;if(on){const xs=XLV.map(l=>S.done[(l+1)+'-'+xSeed()]?[l,S.done[(l+1)+'-'+xSeed()].st]:null).filter(Boolean);$('#xT').innerHTML=esc(t('xmasT')+': '+t('xmas')[0])+sec(esc(TX.nl.xmasT+': '+TX.nl.xmas[0]));$('#xP').innerHTML=esc(t('xmasSub'))+(xs.length?' · '+xs.map(([l,s])=>`${t('levels')[l]} <span class="stars">${starStr(s)}</span>`).join(' · '):'');$('#bXmas').textContent=t('xmasGo');if(!$('#xFw').firstChild)$('#xFw').innerHTML=bursts(5)}}
  const L=S.last;$('#bResume').hidden=!(L&&S.prog[(L.l+1)+'-'+L.s]);
  $('#bTut').textContent=S.tutDone?t('tutB'):t('first');$('#bTut').classList.toggle('pri',!S.tutDone&&$('#bResume').hidden);
 }
 $('#levels').addEventListener('click',e=>{const b=e.target.closest('.lvl');if(b)startCase(+b.dataset.l,10000+Math.floor(Math.random()*89999))});
 $('#cases').addEventListener('click',e=>{const b=e.target.closest('.case');if(!b)return;const c=STORIES[+b.dataset.i];startCase(c.l,c.s,{story:+b.dataset.i})});
-$('#bDaily').onclick=()=>pickDay(today());$('#bPast').onclick=openPast;
+$('#bDaily').onclick=()=>pickDay(today());$('#bXmas').onclick=pickXmas;$('#bPast').onclick=openPast;
 $('#bWeek').onclick=()=>startCase(5,weekSeed(),{weekly:isoWeek()[1]%4});
 $('#bResume').onclick=()=>{const L=S.last;startCase(L.l,L.s,L.meta)};
 $('#bCode').onclick=()=>modal(`<h2>${t('codeIn')}${t2('codeIn')}</h2><p>${t('codeInP')}</p>${sec(TX.nl.codeInP)}<input class="inp" id="cIn" placeholder="${t('codePh')}" inputmode="numeric" autocomplete="off" data-f><p id="cErr" style="color:var(--bad)" hidden>${t('codeErr')}</p><div class="acts"><button class="btn" data-x>${t('cancel')}</button><button class="btn pri" id="cGo">${t('open')}</button></div>`,d=>{bindClose(d);const go=()=>{const m=/^\s*([1-6])\s*-\s*(\d{1,9})\s*$/.exec(d.querySelector('#cIn').value);if(!m){d.querySelector('#cErr').hidden=false;return}closeM();startCase(+m[1]-1,+m[2])};d.querySelector('#cGo').onclick=go;d.querySelector('#cIn').onkeydown=e=>{if(e.key==='Enter')go()}});
@@ -1596,24 +1638,26 @@ async function startCase(l,s,meta){
  const P=await gen(l,s);loading(false);
  if(!P){modal(`<h2>${t('failT')}</h2><p>${t('failP')}</p><div class="acts"><button class="btn pri" data-x>${t('ok')}</button></div>`,bindClose);return}
  if(meta.story!=null)P.victim=STORIES[meta.story].v;
+ if(meta.xmas)P.victim=XV;
  const id=(l+1)+'-'+s,pr=S.prog[id];
  G={P,l,s,id,meta,place:pr?pr.place:Array(P.N).fill(-1),marks:pr?pr.marks:[],notes:pr?pr.notes:{},used:pr?pr.used:[],time:pr?pr.time:0,hints:pr?pr.hints:0,wrong:0,sel:0,mode:'place',undo:[],solved:false,hintP:-1,hintStage:0,hintCells:[],bad:[]};
  G.sel=G.place.findIndex(c=>c<0);
  S.last={l,s,meta};save();
  $('#home').hidden=true;$('#game').hidden=false;window.scrollTo(0,0);
  const st=meta.story!=null;
+ fwFx(!!meta.xmas);
  setTitles();
  $('#bSnd').innerHTML=sndIcon();
  setMode('place');buildBoard();renderPeople();render();
  $('#liarBar').hidden=!P.liar;$('#liarBar').textContent=t('liarNote');
- const chap=(lg,i)=>TX[lg].arcs[meta.weekly][i].replace('{V}',personName(P,0,lg));
- const intro=meta.weekly!=null?chap(LG(),1):st?stI(meta.story):t('introGen',nm(0),P.N-1),introI=meta.weekly!=null?chap('nl',1):st?STX.nl[meta.story][1]:ti('introGen',personName(P,0,'nl'),P.N-1);
+ const chap=(lg,i)=>arcTx(lg,meta)[i].replace('{V}',personName(P,0,lg));
+ const intro=hasArc(meta)?chap(LG(),1):st?stI(meta.story):t('introGen',nm(0),P.N-1),introI=hasArc(meta)?chap('nl',1):st?STX.nl[meta.story][1]:ti('introGen',personName(P,0,'nl'),P.N-1);
  if(pr)msg(t('welcome',fmt(G.time)));else msg(t('start'));
- if(!pr)modal(`<h2>${esc(st?stT(meta.story):t('newCase'))}${st?sec(esc(STX.nl[meta.story][0])):t2('newCase')}</h2><div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none">${victimPortrait()}</div><p>${esc(intro)}${sec(esc(introI))}</p></div><p style="color:var(--mut)">${t('suspects')}: ${P.cast.map(k=>esc(LG()==='id'?CAST[k].id:CAST[k].n)).join(', ')}.</p>${P.liar?`<p style="background:var(--bad);color:#fff;border-radius:12px;padding:10px 14px;font-weight:600">${t('liarNote')}${sec(TX.nl.liarNote)}</p>`:''}<div class="acts"><button class="btn" id="iR">${t('rulesT')}</button><button class="btn pri" data-x data-f>${t('begin')}</button></div>`,d=>{bindClose(d);d.querySelector('#iR').onclick=()=>modal(rulesHtml(),bindClose)});
+ if(!pr)modal(`<h2>${esc(st?stT(meta.story):meta.xmas?t('xmasT')+': '+t('xmas')[0]:t('newCase'))}${st?sec(esc(STX.nl[meta.story][0])):meta.xmas?sec(esc(TX.nl.xmasT+': '+TX.nl.xmas[0])):t2('newCase')}</h2><div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none">${victimPortrait()}</div><p>${esc(intro)}${sec(esc(introI))}</p></div><p style="color:var(--mut)">${t('suspects')}: ${P.cast.map(k=>esc(LG()==='id'?CAST[k].id:CAST[k].n)).join(', ')}.</p>${P.liar?`<p style="background:var(--bad);color:#fff;border-radius:12px;padding:10px 14px;font-weight:600">${t('liarNote')}${sec(TX.nl.liarNote)}</p>`:''}<div class="acts"><button class="btn" id="iR">${t('rulesT')}</button><button class="btn pri" data-x data-f>${t('begin')}</button></div>`,d=>{bindClose(d);d.querySelector('#iR').onclick=()=>modal(rulesHtml(),bindClose)});
  clearInterval(timerId);timerId=setInterval(()=>{if(!G||G.solved||$('#game').hidden||!$('#ov').hidden||document.hidden)return;G.time++;$('#gTime').textContent=fmt(G.time);if(G.time%5===0)persist()},1000);
  $('#gTime').textContent=fmt(G.time);
 }
-function setTitles(){if(!G)return;const m=G.meta;const tl=lg=>{const T=(k,...a)=>{const v=TX[lg][k];return typeof v==='function'?v(...a):v};return m.tut?T('tutT'):m.weekly!=null?T('weekly')+': '+T('arcs')[m.weekly][0]:m.story!=null?STX[lg][m.story][0]:m.daily?T('tDaily')+(m.date&&m.date!==today()?' · '+dlabel(m.date,lg):''):T('tCase',code())};$('#gT').innerHTML=esc(tl(LG()))+(BOTH()?`<i class="nl2 sec2" lang="nl">${esc(tl('nl'))}</i>`:'');$('#gS').textContent=m.tut?'4×4':t('sub',t('levels')[G.l],G.P.N,code())}
+function setTitles(){if(!G)return;const m=G.meta;const tl=lg=>{const T=(k,...a)=>{const v=TX[lg][k];return typeof v==='function'?v(...a):v};return m.tut?T('tutT'):m.xmas?T('xmasT')+': '+T('xmas')[0]:m.weekly!=null?T('weekly')+': '+T('arcs')[m.weekly][0]:m.story!=null?STX[lg][m.story][0]:m.daily?T('tDaily')+(m.date&&m.date!==today()?' · '+dlabel(m.date,lg):''):T('tCase',code())};$('#gT').innerHTML=esc(tl(LG()))+(BOTH()?`<i class="nl2 sec2" lang="nl">${esc(tl('nl'))}</i>`:'');$('#gS').textContent=m.tut?'4×4':t('sub',t('levels')[G.l],G.P.N,code())}
 function persist(){if(!G||G.solved||G.meta.tut)return;S.prog[G.id]={place:G.place,marks:G.marks,notes:G.notes,used:G.used,time:G.time,hints:G.hints};save()}
 function buildBoard(){
  const P=G.P,N=P.N,b=$('#board');
@@ -1669,8 +1713,8 @@ function render(){
   el.querySelectorAll('.cl').forEach(q=>q.classList.toggle('used',G.used.includes(p)));el.querySelector('.chk').setAttribute('aria-pressed',G.used.includes(p))});
  persist();tutAfterRender();chapterCheck();helpers();
 }
-function chapterCheck(){if(!G||G.meta.weekly==null||G.ch2||G.solved)return;const n=G.place.filter(c=>c>=0).length;if(n<Math.ceil(G.P.N/2))return;G.ch2=1;
- const a=TX[LG()].arcs[G.meta.weekly][2],b=TX.nl.arcs[G.meta.weekly][2];setTimeout(()=>modal(`<h2>${t('chapter')} 2${sec(TX.nl.chapter+' 2')}</h2><p>${esc(a)}${sec(esc(b))}</p><div class="acts"><button class="btn pri" data-x data-f>${t('tutNext')}</button></div>`,bindClose),400)}
+function chapterCheck(){if(!G||!hasArc(G.meta)||G.ch2||G.solved)return;const n=G.place.filter(c=>c>=0).length;if(n<Math.ceil(G.P.N/2))return;G.ch2=1;if(G.meta.xmas){redLight();if(S.scare)setTimeout(flicker,1800)}
+ const a=arcTx(LG(),G.meta)[2],b=arcTx('nl',G.meta)[2];setTimeout(()=>modal(`<h2>${t('chapter')} 2${sec(TX.nl.chapter+' 2')}</h2><p>${esc(a)}${sec(esc(b))}</p><div class="acts"><button class="btn pri" data-x data-f>${t('tutNext')}</button></div>`,bindClose),400)}
 function helpers(){if(!G)return;const P=G.P,N=P.N;
  const PT=P.liar?Object.assign({},P,{clues:[]}):P,X=ctxOf(PT),D=baseDomains(PT,X);
  const ok=(p,c,ign)=>{if(!D[p][c])return false;const y=c/N|0,x=c%N;for(let q=0;q<N;q++){if(q===p)continue;const o=G.place[q];if(o<0)continue;if((o/N|0)===y||o%N===x)return false}for(const pr of X.pairs[p]){const o=G.place[pr.q];if(o>=0&&!pr.f(c,o))return false}return true};
@@ -1770,17 +1814,17 @@ function solvedNews(){
  const head=GH?t('ghHead',M,GN(GH,LG())):t('heads',M,nm(0),R)[hi],headI=GH?ti('ghHead',M,GN(GH,'nl')):ti('heads',M,nm(0),Rof(P,'nl'))[hi];
  const Wn=P.weapons?WEAP[P.weapons[P.weapon].k]:null;
  let body=t('story',nm(0),R,M,fmt(G.time),G.hints)+(Wn?t('weaponLine',LG()==='id'?Wn.id:Wn.n):''),bodyI=ti('story',nm(0),Rof(P,'nl'),M,fmt(G.time),G.hints)+(Wn?ti('weaponLine',Wn.n):'');
- if(G.meta.weekly!=null){const ch=lg=>TX[lg].arcs[G.meta.weekly][3].replace('{V}',personName(P,0,lg)).replace('{M}',personName(P,P.murderer,lg)).replace('{R}',Rof(P,lg)).replace('{W}',lg==='id'?Wn.id:Wn.n);body=ch(LG())+' '+body;bodyI=ch('nl')+' '+bodyI}
- const st0=G.meta.story;const nxt=st0!=null&&st0<STORIES.length-1?st0+1:null;
- modal(`<div class="paper"><div class="mast">${t('paper')}</div><div class="dt"><span>${d.getDate()} ${t('months')[d.getMonth()]} ${d.getFullYear()}</span><span>${t('extra')}</span></div><span class="stamp">${t('stamp')}</span><h3>${esc(head)}</h3>${BOTH()?`<p style="font-style:italic;margin:-4px 0 10px">${esc(headI)}</p>`:''}<div class="pics"><span class="pt">${GH?ghostSvg(GH):ptr(P.murderer,'scared')}</span><p>${esc(body)}${BOTH()?`<span style="display:block;font-style:italic;margin-top:6px">${esc(bodyI)}</span>`:''}</p></div></div>${G.meta.story!=null?diaryCard(G.meta.story):''}<div class="bigstars" aria-label="${t('starsA',st)}">${starStr(st)}</div><div class="acts"><button class="btn" id="nHome">${t('toHome')}</button>${G.meta.daily?`<button class="btn" id="nShare">${t('share')}</button>`:''}${nxt!=null?`<button class="btn pri" id="nNext" data-f>${t('nextStory')}</button>`:`<button class="btn pri" id="nNew" data-f>${t('newOf',t('levels')[G.l])}</button>`}</div>`,dd=>{
+ if(hasArc(G.meta)){const ch=lg=>arcTx(lg,G.meta)[Wn?3:(G.meta.xmas?4:3)].replace('{V}',personName(P,0,lg)).split('{M}').join(personName(P,P.murderer,lg)).replace('{R}',Rof(P,lg)).replace('{W}',Wn?(lg==='id'?Wn.id:Wn.n):'');body=ch(LG())+' '+body;bodyI=ch('nl')+' '+bodyI}
+ const st0=G.meta.story;const nxt=st0!=null&&st0<STORIES.length-1?st0+1:null;const xn=G.meta.xmas&&G.l<3?G.l+1:null;
+ modal(`<div class="paper"><div class="mast">${t('paper')}</div><div class="dt"><span>${d.getDate()} ${t('months')[d.getMonth()]} ${d.getFullYear()}</span><span>${t('extra')}</span></div><span class="stamp">${t('stamp')}</span><h3>${esc(head)}</h3>${BOTH()?`<p style="font-style:italic;margin:-4px 0 10px">${esc(headI)}</p>`:''}<div class="pics"><span class="pt">${GH?ghostSvg(GH):ptr(P.murderer,'scared')}</span><p>${esc(body)}${BOTH()?`<span style="display:block;font-style:italic;margin-top:6px">${esc(bodyI)}</span>`:''}</p></div></div>${G.meta.story!=null?diaryCard(G.meta.story):''}<div class="bigstars" aria-label="${t('starsA',st)}">${starStr(st)}</div><div class="acts"><button class="btn" id="nHome">${t('toHome')}</button>${G.meta.daily?`<button class="btn" id="nShare">${t('share')}</button>`:''}${xn!=null?`<button class="btn pri" id="nXmas" data-f>${t('xmasNext')}</button>`:nxt!=null?`<button class="btn pri" id="nNext" data-f>${t('nextStory')}</button>`:`<button class="btn pri" id="nNew" data-f>${t('newOf',t('levels')[G.l])}</button>`}</div>`,dd=>{
   dd.querySelector('#nHome').onclick=()=>{closeM();goHome()};const sh=dd.querySelector('#nShare');if(sh)sh.onclick=()=>shareDaily(sh);
-  const n1=dd.querySelector('#nNext');if(n1)n1.onclick=()=>{closeM();const c=STORIES[nxt];startCase(c.l,c.s,{story:nxt})};
+  const nx=dd.querySelector('#nXmas');if(nx)nx.onclick=()=>{closeM();startCase(xn,xSeed(),{xmas:1})};const n1=dd.querySelector('#nNext');if(n1)n1.onclick=()=>{closeM();const c=STORIES[nxt];startCase(c.l,c.s,{story:nxt})};
   const n2=dd.querySelector('#nNew');if(n2)n2.onclick=()=>{closeM();startCase(G.l,10000+Math.floor(Math.random()*89999))};
  },true);
  ash();$('#board').classList.add('won');
 }
 function ash(){const o=$('#ov');const cols=['#5a0c18','#2a2a2a','#8a8478','#3a2a1a','#d9b030'];for(let i=0;i<46;i++){const s=document.createElement('i');s.className='conf';s.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${2.2+Math.random()*1.6}s;--r:${Math.random()*720-360}deg;--x:${Math.random()*160-80}px`;o.appendChild(s);setTimeout(()=>s.remove(),4500)}}
-function goHome(){persist();hush();$('#coach').hidden=true;$('#guideV').hidden=true;$('#dosV').hidden=true;$('#vocV').hidden=true;$('#game').hidden=true;$('#home').hidden=false;renderHome();window.scrollTo(0,0)}
+function goHome(){persist();hush();fwFx(0);$('#coach').hidden=true;$('#guideV').hidden=true;$('#dosV').hidden=true;$('#vocV').hidden=true;$('#game').hidden=true;$('#home').hidden=false;renderHome();window.scrollTo(0,0)}
 $('#bBack').onclick=goHome;
 $('#bSnd').onclick=()=>{S.snd=S.snd?0:1;save();$('#bSnd').innerHTML=sndIcon();snd('place')};
 $('#bMenu').onclick=()=>{
@@ -1969,7 +2013,7 @@ function recordSolve(){const m=G.meta;if(m.tut)return;const h=new Date().getHour
  S.hist.push({l:G.l,t:G.time,h:G.hints,d:today()});if(S.hist.length>500)S.hist.shift();save();
  const n=Object.keys(S.done).length;
  unlock('first');if(G.hints===0)unlock('nohint');if(G.hints===0&&G.wrong===0)unlock('perfect');
- if(G.l===0&&G.time<=60)unlock('fast');if(G.l===2&&G.time<=240)unlock('fast2');if(G.l===3)unlock('master');if(G.l===4)unlock('liar');if(G.l===5)unlock('week');
+ if(G.l===0&&G.time<=60)unlock('fast');if(G.l===2&&G.time<=240)unlock('fast2');if(G.l===3)unlock('master');if(G.l===4)unlock('liar');if(G.l===5)unlock('week');if(m.xmas)unlock('xmas');
  if(S.daily.last===today()&&S.daily.streak>=3)unlock('streak3');if(S.daily.last===today()&&S.daily.streak>=7)unlock('streak7');
  if(n>=10)unlock('ten');if(n>=50)unlock('fifty');if(STORIES.every(c=>S.done[(c.l+1)+'-'+c.s]))unlock('story');
  if(LG()==='id')unlock('polyglot');if(h<5)unlock('night');
@@ -2103,9 +2147,9 @@ function maybePeek(){if(!S.scare||!G||G.meta.tut||G.peeked||G.solved||G.time<40|
  const el=document.createElement('div');el.className='peek';el.innerHTML=ghostSvg(k);f.appendChild(el);snd('whisper');
  setTimeout(()=>{el.remove();msg(t('peek'))},1300)}
 function reveal(){
- const P=G.P,k=ghostOf(P);G.ghost=k;const M=nm(P.murderer),Mi=M;
+ const P=G.P,k=G.meta.xmas?ghostX(P):ghostOf(P);G.ghost=k;const M=nm(P.murderer),Mi=M;
  if(!k){snd('heart');modal(`<h2>${t('humanT')}${t2('humanT')}</h2><div class="ghrow"><span class="pt">${ptr(P.murderer,'scared')}</span><p>${esc(t('human',M))}${sec(esc(TX.nl.human(Mi)))}</p></div><div class="acts"><button class="btn pri" id="ghGo" data-f>${t('ghGo')}</button></div>`,d=>{d.querySelector('#ghGo').onclick=solvedNews},true);return}
- const show=()=>{snd('laugh');const B=GHB[k];
+ const show=()=>{snd('laugh');const B=G.meta.xmas?[XB,TX.id.xmasB,TX.nl.xmasB]:GHB[k];
   modal(`<div class="ghost"><div class="gimg">${ghostSvg(k)}</div><h2>${t('ghT')}${t2('ghT')}</h2><p>${esc(GHT[LG()][k](M))}</p>${sec(esc(GHT.nl[k](Mi)))}<p class="bjn"><q>${esc(B[0])}</q><button class="trb" data-gtr aria-expanded="false">${LG()==='id'?'Banjar → Indonesia':'Banjar → Nederlands'}</button></p><p class="cl3" hidden>${esc(LG()==='id'?B[1]:B[2])}${BOTH()?' · '+esc(B[2]):''}</p><div class="acts"><button class="btn pri" id="ghGo" data-f>${t('ghGo')}</button></div></div>`,d=>{
    d.querySelector('#ghGo').onclick=solvedNews;const tb=d.querySelector('[data-gtr]');tb.onclick=()=>{const on=tb.getAttribute('aria-expanded')!=='true';tb.setAttribute('aria-expanded',on);d.querySelector('.cl3').hidden=!on}},true)};
  setTimeout(()=>jumpscare(k,show),S.scare?500:0);
