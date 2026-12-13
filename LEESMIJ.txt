@@ -4,3 +4,23 @@ Zet alle bestanden uit deze map samen op een website (bijvoorbeeld GitHub Pages)
 Open de pagina op je telefoon en kies "Toevoegen aan startscherm" of "App installeren".
 Na het eerste bezoek werkt de app ook zonder internet.
 Je voortgang staat alleen op je eigen toestel, los van je andere Murdoku-apps.
+
+OVER DIT SPEL
+  (c) 2026 jmblom73. Alle rechten voorbehouden. Je mag het spel spelen en
+  delen via de link, maar de code, teksten, beelden en muziek mag je niet
+  zonder toestemming hergebruiken.
+
+  Kuyang di Lanting is een eigen spel, gemaakt voor familie en vrienden. Het gebruikt
+  Murdoku, een puzzelvorm van Manuel Garand. Het spel is niet verbonden aan
+  Manuel Garand of zijn uitgevers en wordt niet door hen gesteund of goedgekeurd.
+  De spoken komen uit de volksverhalen van Kalimantan en de rest van Indonesie.
+  Personen, plaatsen en zaken zijn verzonnen.
+  In de app staat dit ook onder "Over dit spel" (onderaan het beginscherm en in Instellingen).
+
+  Credits
+  - Idee, spel, zaken en verhalen: jmblom73, met hulp van Claude (Anthropic).
+  - Beelden: titelbeeld gemaakt met Gemini (Google); speelbord, figuren en iconen in code getekend.
+  - Muziek: Under a Blood Red Moon, door jmblom73.
+  - Lettertypes: Grenze (c) 2019 The Grenze Project Authors en Figtree (c) 2022 The Figtree Project Authors,
+    onder de SIL Open Font License 1.1 (zie de map licenties).
+  - QR-code: QR Code generator library, (c) Project Nayuki, MIT-licentie.
